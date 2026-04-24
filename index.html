@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcell</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <img src="/img/logo_marcell.png" alt="Logo Marcell" width="50" height="50">
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Nosotros</a></li>
+                <li><a href="#">Productos</a></li>
+                <li><a href="#">Servicios</a></li>
+                <li><a href="#">Contacto</a></li>
+
+
+                
+            </ul>
+        </nav>    
+    </header>
+    
+    <main>
+        <div>
+            <h1>Bienvenido a la Página de Marcell</h1>
+            <p>Pagina web de demostracion</p>
+        </div>
+        <section>
+            <video src="/img/video.mp4" controls width="480px"></video>
+        </section>
+        <section id="t_productos">
+            <table>
+                <caption>Lista de Productos</caption>
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Producto 1</td>
+                        <td>$10.00</td>
+                    </tr>
+                    <tr>
+                        <td>Producto 2</td>
+                        <td>$20.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section id="f_contacto">
+            <input type="hidden" name="_redirect"
+                value="index.html">
+            <form action="https://formspree.io/f/xlgoodae" method="post">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" required>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                <br>
+                <label for="mensaje">Mensaje:</label>
+                <textarea name="mensaje" id="mensaje" rows="4" cols="50"></textarea>
+                <button type="submit">Enviar</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 Marcell. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
