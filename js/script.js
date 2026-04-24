@@ -4,3 +4,4 @@ const menu = document.querySelector('.nav-menu');
 hamburger.addEventListener('click', () => {
     menu.classList.toggle('active');
 });
+

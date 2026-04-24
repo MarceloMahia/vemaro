@@ -1,75 +1,87 @@
-/* Reset básico */
+/* =========================
+   🎨 VARIABLES (DESIGN SYSTEM)
+========================= */
+
+:root {
+
+  --color-primary: #e63946;
+  --color-primary-hover: #c92d3a;
+
+  --color-secondary: #1d3557;
+
+  --color-bg-body: #f8f9fb;
+  --color-bg-navbar: #111;
+  --color-bg-card: #ffffff;
+  --color-bg-footer: #222;
+  --color-bg-section: #ffffff;
+
+  --color-text-main: #1a1a1a;
+  --color-text-light: #ffffff;
+  --color-text-muted: #777;
+
+  --color-border: #e5e5e5;
+
+  --color-overlay-dark: rgba(0,0,0,0.5);
+
+  --shadow-card: 0 5px 15px rgba(0,0,0,0.05);
+  --shadow-hover: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   RESET & BASE
+========================= */
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.nav{
-    background: #333;
-    color: white;
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--color-bg-body);
+  color: var(--color-text-main);
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
 }
 
-.nav-container{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 2rem;
+/* 🌙 DARK MODE */
+body.dark {
+  --color-bg-body: #121212;
+  --color-bg-navbar: #1a1a1a;
+  --color-bg-card: #1e1e1e;
+  --color-bg-footer: #111;
+  --color-bg-section: #1a1a1a;
+
+  --color-text-main: #f1f1f1;
+  --color-text-muted: #aaa;
+
+  --color-border: #333;
+
+  --shadow-card: 0 5px 15px rgba(0,0,0,0.3);
+  --shadow-hover: 0 10px 25px rgba(0,0,0,0.5);
 }
 
-.logo{
-    width: 50px;
-    height: 50px;
+/* =========================
+   LAYOUT
+========================= */
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-
-/* Menú */
-
-.nav-menu{
-    display: flex;
-    list-style: none;
-    gap: 20px;
+section {
+  padding: 40px 0;
 }
 
-.nav-menu li a{
-    text-decoration: none;
-    margin-left: 20px;
-    color :white;
-}
+/* =========================
+   IMÁGENES
+========================= */
 
-/* Botón hamburguesa */
-.hamburger{
-    display: none;
-    font-size: 24px;
-    background: none;
-    border: none;
-    color: white;
-    cursor: pointer;
-}
-
-/* Responsive */
-
-@media (max-width: 768px) {
-    
-    .hamburger {
-        display: block;
-    }
-
-    .nav-menu {
-        position: absolute;
-        top: 70px;
-        left: 0;
-        width: 100%;
-        background: #333;
-        flex-direction: column;
-        align-items: center;
-
-        /* oculto por defecto */
-        display: none;
-    }
-
-    .nav-menu.active {
-        display: flex;
-    }
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
