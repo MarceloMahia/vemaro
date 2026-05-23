@@ -39,6 +39,14 @@
   gap: 10px;
 }
 
+.nav-right {
+  display: flex;
+  align-items: right;
+  gap: 10px;
+}
+
+
+
 .nav-menu li a {
   text-decoration: none;
   color: var(--color-text-light);

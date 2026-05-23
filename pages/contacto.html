@@ -1,12 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Marcell Store</title>
+  <link rel="stylesheet" href="/vemaro/css/styles.css">
+  <link rel="stylesheet" href="/vemaro/css/navbar.css">
+<link rel="stylesheet" href="/vemaro/css/components.css">
+<link rel="stylesheet" href="/vemaro/css/responsive.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-     <section id="f_contacto">
+<!-- NAVBAR -->
+<header class="header">
+  <nav class="nav-container">
+    <div class="nav-left">
+      <img src="/vemaro/assets/img/logo_marcell.png" alt="Logo" class="logo">
+      <h2>Marcell</h2>
+    </div>
+
+    <div>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="/vemaro/pages/inicio.html">Inicio</a></li>
+        <li><a href="/vemaro/pages/productos.html">Productos</a></li>
+        <li><a href="/vemaro/pages/nosotros.html">Nosotros</a></li>
+        <li><a href="/vemaro/pages/contacto.html">Contacto</a></li>
+        <li><a href="/vemaro/pages/carrito.html">🛒</a></li>
+      </ul>
+    </div>
+
+    <div class="nav-right">
+      <button class="hamburger" id="hamburger">☰</button>
+      <button id="theme-toggle" class="btn">🌙</button>
+    </div>
+    
+  </nav>
+</header>
+    
+    <main>
+      <section id="f_contacto">
             <input type="hidden" name="_redirect"
                 value="index.html">
             <form action="https://formspree.io/f/xlgoodae" method="post">
@@ -20,5 +52,34 @@
                 <button type="submit">Enviar</button>
             </form>
         </section>
+       
+    </main>
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <h3>Marcell</h3>
+      <p>Ecommerce de ejemplo</p>
+    </div>
+
+    <div>
+      <h4>Links</h4>
+      <ul>
+        <li><a href="/vemaro/pages/inicio.html">Inicio</a></li>
+        <li><a href="/vemaro/pages/productos.html">Productos</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Contacto</h4>
+      <p>Email: info@marcell.com</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/vemaro/js/script.js"></script>
+<script src="/vemaro/js/main.js"></script>
+<script src="/vemaro/js/menu.js"></script>
+
 </body>
 </html>

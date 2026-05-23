@@ -14,22 +14,27 @@
 
 <!-- NAVBAR -->
 <header class="header">
-  <nav class="nav container">
+  <nav class="nav-container">
     <div class="nav-left">
       <img src="assets/img/logo_marcell.png" alt="Logo" class="logo">
       <h2>Marcell</h2>
     </div>
 
-    <button class="hamburger" id="hamburger">☰</button>
+    <div>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#">Inicio</a></li>
+        <li><a href="pages/productos.html">Productos</a></li>
+        <li><a href="pages/nosotros.html">Nosotros</a></li>
+        <li><a href="pages/contacto.html">Contacto</a></li>
+        <li><a href="pages/carrito.html">🛒</a></li>
+      </ul>
+    </div>
 
-    <ul class="nav-menu" id="nav-menu">
-      <li><a href="#">Inicio</a></li>
-      <li><a href="pages/productos.html">Productos</a></li>
-      <li><a href="pages/nosotros.html">Nosotros</a></li>
-      <li><a href="pages/contacto.html">Contacto</a></li>
-      <li><a href="pages/carrito.html">🛒</a></li>
-    </ul>
-    <button id="theme-toggle" class="btn">🌙</button>
+    <div class="nav-right">
+      <button class="hamburger" id="hamburger">☰</button>
+      <button id="theme-toggle" class="btn">🌙</button>
+    </div>
+    
   </nav>
 </header>
 

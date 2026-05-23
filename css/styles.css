@@ -53,7 +53,8 @@ body.dark {
   --color-bg-footer: #111;
   --color-bg-section: #1a1a1a;
 
-  --color-text-main: #f1f1f1;
+  --color-text-main: white;
+  --color-text-light: #eee;
   --color-text-muted: #aaa;
 
   --color-border: #333;
