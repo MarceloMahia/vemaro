@@ -283,12 +283,22 @@
       // },
 
       // Uncomment to customize email template
-      // "template": {
-      //   "invite": {
-      //     "subject": "You have been invited",
-      //     "content_path": "./supabase/templates/invite.html"
-      //   }
-      // },
+      // Plantillas en castellano con enlaces token_hash (funcionan aunque el email se abra en otro dispositivo).
+      // En producción: copiar el contenido en Supabase → Authentication → Emails (ver docs/06-puesta-en-marcha.md).
+      "template": {
+        "confirmation": {
+          "subject": "Confirmá tu email",
+          "content_path": "./supabase/templates/confirmacion.html"
+        },
+        "recovery": {
+          "subject": "Restablecé tu contraseña",
+          "content_path": "./supabase/templates/recuperacion.html"
+        },
+        "email_change": {
+          "subject": "Confirmá tu nuevo email",
+          "content_path": "./supabase/templates/cambio-email.html"
+        }
+      },
 
       // Uncomment to customize notification email template
       // "notification": {
