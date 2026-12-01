@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import sharp from "sharp";
+import sharp, { type OutputInfo } from "sharp";
 import { registrarError } from "@/lib/errores";
 import { clienteServidor } from "@/lib/supabase/servidor";
 
@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
   }
   if (!formato) return NextResponse.json({ error: "Formato no permitido. Usá JPG, PNG, WEBP o AVIF." }, { status: 415 });
 
-  let salida: { data: Buffer; info: sharp.OutputInfo };
+  let salida: { data: Buffer; info: OutputInfo };
   try {
     const lado = LADO_MAXIMO[carpeta];
     salida = await sharp(bytes, { limitInputPixels: 50_000_000 })

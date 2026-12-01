@@ -51,7 +51,7 @@ export function PanelFiltros({
           </button>
         </div>
         <Form ref={form} action={base} className="flex-1 overflow-y-auto px-5 py-4 lg:overflow-visible lg:p-0" onChange={(e) => {
-          if ((e.target as HTMLInputElement).type !== "number") enviar();
+          if ((e.target as unknown as HTMLInputElement).type !== "number") enviar();
         }}>
           {p.texto && <input type="hidden" name="q" value={p.texto} />}
           {p.orden && <input type="hidden" name="orden" value={p.orden} />}

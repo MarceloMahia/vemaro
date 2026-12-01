@@ -30,9 +30,10 @@ export async function productoParaEditar(id: string): Promise<DatosProducto | nu
     .maybeSingle();
   if (!p) return null;
   const imagenes = [...p.producto_imagenes].sort((a, b) => a.orden - b.orden);
-  const atributos = new Map<string, { atributo_id: string; valor_ids: string[]; valor_texto: string }>();
+  type AtributoForm = { atributo_id: string; valor_ids: string[]; valor_texto: string };
+  const atributos = new Map<string, AtributoForm>();
   for (const a of p.producto_atributos) {
-    const x = atributos.get(a.atributo_id) ?? { atributo_id: a.atributo_id, valor_ids: [], valor_texto: "" };
+    const x: AtributoForm = atributos.get(a.atributo_id) ?? { atributo_id: a.atributo_id, valor_ids: [], valor_texto: "" };
     if (a.valor_id) x.valor_ids.push(a.valor_id);
     if (a.valor_texto) x.valor_texto = a.valor_texto;
     atributos.set(a.atributo_id, x);

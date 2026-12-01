@@ -88,3 +88,8 @@ export function nombreCompleto(nombre?: string | null, apellido?: string | null)
 export function pluralizar(n: number, singular: string, plural?: string): string {
   return `${numero(n)} ${n === 1 ? singular : (plural ?? `${singular}s`)}`;
 }
+
+/** Momento actual (en el servidor solo se usa en rutas dinámicas, después de leer la sesión). */
+export function ahoraMs(): number {
+  return Date.now();
+}

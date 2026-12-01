@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Icono } from "@/components/ui/Icono";
 import type { GrupoMenu } from "@/lib/auth/permisos";
 
@@ -10,7 +10,6 @@ import type { GrupoMenu } from "@/lib/auth/permisos";
 export function MenuPanel({ grupos, nombreTienda, pendientes }: { grupos: GrupoMenu[]; nombreTienda: string; pendientes: Record<string, number> }) {
   const ruta = usePathname();
   const [abierto, setAbierto] = useState(false);
-  useEffect(() => setAbierto(false), [ruta]);
 
   const contenido = (
     <nav aria-label="Panel" className="flex h-full flex-col">
@@ -65,7 +64,7 @@ export function MenuPanel({ grupos, nombreTienda, pendientes }: { grupos: GrupoM
       {abierto && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-black/40" onClick={() => setAbierto(false)} aria-hidden="true" />
-          <aside className="absolute inset-y-0 left-0 w-72 bg-superficie shadow-fuerte">{contenido}</aside>
+          <aside className="absolute inset-y-0 left-0 w-72 bg-superficie shadow-fuerte" onClick={(e) => (e.target as HTMLElement).closest("a") && setAbierto(false)}>{contenido}</aside>
         </div>
       )}
     </>

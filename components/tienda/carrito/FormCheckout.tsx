@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useMemo, useState } from "react";
+import Link from "next/link";
+import { useActionState, useState } from "react";
 import { crearPedido } from "@/app/(tienda)/acciones";
 import { BotonEnviar } from "@/components/ui/BotonEnviar";
 import { Icono } from "@/components/ui/Icono";
@@ -33,7 +34,7 @@ export function FormCheckout({ carrito, pagos, entregas, previo }: { carrito: Ca
   const [direccionId, setDireccionId] = useState<string>(direcciones.find((d) => d.predeterminada)?.id ?? direcciones[0]?.id ?? "");
   const err = (campo: string) => estado.errores?.[campo]?.[0];
 
-  const totales = useMemo(() => {
+  const totales = (() => {
     const base = carrito.subtotal - carrito.descuento;
     let envio = 0;
     if (metodoEntrega?.tipo === "envio") {
@@ -42,7 +43,7 @@ export function FormCheckout({ carrito, pagos, entregas, previo }: { carrito: Ca
     }
     const recargo = Math.round(base * (pagoElegido?.recargo_porcentaje ?? 0)) / 100;
     return { envio, recargo, total: Math.max(base + recargo + envio, 0) };
-  }, [carrito, metodoEntrega, pagoElegido]);
+  })();
 
   return (
     <form action={accion} className="grid gap-10 lg:grid-cols-[1fr_24rem] lg:gap-14" noValidate>
@@ -188,7 +189,7 @@ export function FormCheckout({ carrito, pagos, entregas, previo }: { carrito: Ca
             Confirmar pedido
           </BotonEnviar>
           <p className="text-xs text-tinta-suave">
-            Al confirmar aceptás los <a href="/terminos" className="underline">términos</a> y la <a href="/privacidad" className="underline">política de privacidad</a>. El total final lo calcula nuestro sistema con los precios vigentes.
+            Al confirmar aceptás los <Link href="/terminos" className="underline">términos</Link> y la <Link href="/privacidad" className="underline">política de privacidad</Link>. El total final lo calcula nuestro sistema con los precios vigentes.
           </p>
         </div>
       </aside>
