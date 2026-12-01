@@ -25,7 +25,7 @@ export async function Encabezado() {
     <header className="sticky top-0 z-40 border-b border-linea/80 bg-fondo/90 backdrop-blur-md supports-[backdrop-filter]:bg-fondo/75">
       <div className="contenedor flex h-16 items-center gap-2 lg:h-20">
         <div className="flex flex-1 items-center gap-1 lg:hidden">
-          <MenuMovil categorias={arbol} paginas={[{ href: "/productos", nombre: "Toda la tienda" }, ...PAGINAS_MENU]} />
+          <MenuMovil categorias={arbol} paginas={PAGINAS_MENU} />
         </div>
 
         <Logo nombre={config.nombre_comercial} logoUrl={config.logo_url} className="shrink-0" />

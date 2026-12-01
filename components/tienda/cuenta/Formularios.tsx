@@ -5,6 +5,7 @@ import { actualizarCuenta, borrarDireccion, guardarDireccion } from "@/app/(tien
 import { BotonEnviar } from "@/components/ui/BotonEnviar";
 import { Icono } from "@/components/ui/Icono";
 import type { Direccion, EstadoAccion } from "@/lib/tipos";
+import { Formulario } from "@/components/ui/Formulario";
 
 type Cuenta = { email: string; nombre: string | null; apellido: string | null; telefono: string | null; documento: string | null; acepta_novedades: boolean };
 
@@ -22,7 +23,7 @@ export function FormCuenta({ cuenta }: { cuenta: Cuenta }) {
   const [estado, accion] = useActionState<EstadoAccion, FormData>(actualizarCuenta, {});
   const err = (c: string) => estado.errores?.[c]?.[0];
   return (
-    <form action={accion} className="space-y-4" noValidate>
+    <Formulario accion={accion} className="space-y-4" noValidate>
       {estado.ok && <p role="status" className="rounded-xl bg-exito-suave px-4 py-3 text-sm text-exito">{estado.mensaje}</p>}
       {estado.error && <p role="alert" className="rounded-xl bg-peligro-suave px-4 py-3 text-sm text-peligro">{estado.error}</p>}
       <div className="grid gap-4 sm:grid-cols-2">
@@ -40,7 +41,7 @@ export function FormCuenta({ cuenta }: { cuenta: Cuenta }) {
         Quiero recibir novedades por email
       </label>
       <BotonEnviar>Guardar cambios</BotonEnviar>
-    </form>
+    </Formulario>
   );
 }
 
@@ -53,7 +54,7 @@ export function FormDireccion({ direccion, destinatario, alGuardar }: { direccio
   const err = (c: string) => estado.errores?.[c]?.[0];
   const d = direccion;
   return (
-    <form action={accion} className="space-y-4" noValidate>
+    <Formulario accion={accion} className="space-y-4" noValidate>
       {estado.error && <p role="alert" className="rounded-xl bg-peligro-suave px-4 py-3 text-sm text-peligro">{estado.error}</p>}
       {d?.id && <input type="hidden" name="id" value={d.id} />}
       <input type="hidden" name="destinatario_defecto" value={destinatario} />
@@ -73,7 +74,7 @@ export function FormDireccion({ direccion, destinatario, alGuardar }: { direccio
         <input type="checkbox" name="predeterminada" defaultChecked={d?.predeterminada} className="accent-[var(--salvia)]" /> Usar como dirección principal
       </label>
       <BotonEnviar>Guardar dirección</BotonEnviar>
-    </form>
+    </Formulario>
   );
 }
 

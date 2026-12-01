@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { JsonLd } from "@/components/tienda/JsonLd";
 import { Migas } from "@/components/tienda/Migas";
 import { FichaProducto } from "@/components/tienda/producto/FichaProducto";
@@ -32,8 +33,25 @@ export async function generateMetadata(props: PageProps<"/producto/[slug]">): Pr
   };
 }
 
-export default async function PaginaProducto(props: PageProps<"/producto/[slug]">) {
-  const { slug } = await props.params;
+export default function PaginaProducto(props: PageProps<"/producto/[slug]">) {
+  return (
+    <Suspense fallback={<EsqueletoFicha />}>
+      <Producto params={props.params} />
+    </Suspense>
+  );
+}
+
+function EsqueletoFicha() {
+  return (
+    <div className="contenedor grid gap-8 py-6 sm:py-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16" aria-busy="true" aria-label="Cargando producto">
+      <div className="esqueleto aspect-[4/5] !rounded-[var(--radius-pieza)]" />
+      <div className="space-y-4 pt-2"><div className="esqueleto h-4 w-1/2" /><div className="esqueleto h-12 w-3/4" /><div className="esqueleto h-8 w-1/3" /><div className="esqueleto h-40" /></div>
+    </div>
+  );
+}
+
+async function Producto({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
   const [p, config] = await Promise.all([obtenerProducto(slug), obtenerConfiguracion()]);
   if (!p) notFound();
 

@@ -5,6 +5,7 @@ import { guardarStockMinimo, registrarMovimiento } from "@/app/admin/inventario/
 import { BotonEnviar } from "@/components/ui/BotonEnviar";
 import { Icono } from "@/components/ui/Icono";
 import type { EstadoAccion } from "@/lib/tipos";
+import { Formulario } from "@/components/ui/Formulario";
 
 /** Botón + diálogo para registrar un ingreso, egreso o ajuste de una variante (queda en el kardex). */
 export function MovimientoStock({ varianteId, nombre, stock, stockMinimo }: { varianteId: string; nombre: string; stock: number; stockMinimo: number }) {
@@ -21,7 +22,7 @@ export function MovimientoStock({ varianteId, nombre, stock, stockMinimo }: { va
       </button>
       {estado.ok && <span role="status" className="ml-2 text-xs text-exito">{estado.mensaje}</span>}
       <dialog ref={dialogo} className="m-auto w-[min(28rem,94vw)] rounded-2xl border border-linea bg-superficie p-0 text-tinta shadow-fuerte backdrop:bg-black/40" aria-label={`Stock de ${nombre}`}>
-        <form action={accion} className="space-y-4 p-6" noValidate>
+        <Formulario accion={accion} className="space-y-4 p-6" noValidate>
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="font-medium">{nombre}</h2>
@@ -49,12 +50,12 @@ export function MovimientoStock({ varianteId, nombre, stock, stockMinimo }: { va
           </label>
           {estado.error && <p role="alert" className="text-sm text-peligro">{estado.error}</p>}
           <BotonEnviar className="btn btn-primario w-full">Registrar {tipo}</BotonEnviar>
-        </form>
-        <form action={accionMin} className="flex items-end gap-2 border-t border-linea px-6 py-4">
+        </Formulario>
+        <Formulario accion={accionMin} className="flex items-end gap-2 border-t border-linea px-6 py-4">
           <input type="hidden" name="variante_id" value={varianteId} />
           <label className="flex-1"><span className="rotulo">Avisar con stock menor o igual a</span><input type="number" name="stock_minimo" min={0} defaultValue={stockMinimo} className="campo" /></label>
           <BotonEnviar className="btn btn-secundario">Guardar</BotonEnviar>
-        </form>
+        </Formulario>
         {(estadoMin.ok || estadoMin.error) && <p className={`px-6 pb-4 text-sm ${estadoMin.error ? "text-peligro" : "text-exito"}`}>{estadoMin.error ?? estadoMin.mensaje}</p>}
       </dialog>
     </>

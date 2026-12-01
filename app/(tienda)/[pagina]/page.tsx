@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Migas } from "@/components/tienda/Migas";
 import { Markdown } from "@/components/ui/Markdown";
 import { fecha } from "@/lib/formato";
@@ -22,8 +23,16 @@ export async function generateMetadata(props: PageProps<"/[pagina]">): Promise<M
   };
 }
 
-export default async function PaginaInstitucional(props: PageProps<"/[pagina]">) {
-  const { pagina } = await props.params;
+export default function PaginaInstitucional(props: PageProps<"/[pagina]">) {
+  return (
+    <Suspense fallback={<div className="contenedor max-w-3xl space-y-4 py-14"><div className="esqueleto h-14 w-2/3" /><div className="esqueleto h-80" /></div>}>
+      <Contenido params={props.params} />
+    </Suspense>
+  );
+}
+
+async function Contenido({ params }: { params: Promise<{ pagina: string }> }) {
+  const { pagina } = await params;
   const p = await obtenerPagina(pagina);
   if (!p) notFound();
   return (

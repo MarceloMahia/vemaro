@@ -1,6 +1,7 @@
 "use client";
 
 import { useFormStatus } from "react-dom";
+import { useFormularioPendiente } from "./Formulario";
 
 /** Botón de envío que se deshabilita y avisa mientras el formulario se procesa (evita dobles envíos). */
 export function BotonEnviar({
@@ -20,7 +21,9 @@ export function BotonEnviar({
   value?: string;
   formAction?: (fd: FormData) => void;
 }) {
-  const { pending } = useFormStatus();
+  const { pending: pendienteForm } = useFormStatus();
+  const pendienteContexto = useFormularioPendiente();
+  const pending = pendienteContexto ?? pendienteForm;
   return (
     <button
       type="submit"

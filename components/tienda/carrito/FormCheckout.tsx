@@ -7,6 +7,7 @@ import { BotonEnviar } from "@/components/ui/BotonEnviar";
 import { Icono } from "@/components/ui/Icono";
 import { moneda } from "@/lib/formato";
 import type { Carrito, Direccion, EstadoAccion, MetodoEntrega, MetodoPago } from "@/lib/tipos";
+import { Formulario } from "@/components/ui/Formulario";
 
 type Previo = {
   nombre?: string | null;
@@ -46,7 +47,7 @@ export function FormCheckout({ carrito, pagos, entregas, previo }: { carrito: Ca
   })();
 
   return (
-    <form action={accion} className="grid gap-10 lg:grid-cols-[1fr_24rem] lg:gap-14" noValidate>
+    <Formulario accion={accion} className="grid gap-10 lg:grid-cols-[1fr_24rem] lg:gap-14" noValidate>
       <div className="space-y-10">
         {estado.error && (
           <div role="alert" className="rounded-xl bg-peligro-suave px-4 py-3 text-sm text-peligro">{estado.error}</div>
@@ -193,7 +194,7 @@ export function FormCheckout({ carrito, pagos, entregas, previo }: { carrito: Ca
           </p>
         </div>
       </aside>
-    </form>
+    </Formulario>
   );
 }
 

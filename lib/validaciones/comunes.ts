@@ -6,7 +6,8 @@ export const texto = (min: number, max: number, nombre: string) =>
   z
     .string({ error: `Completá ${nombre}` })
     .trim()
-    .min(min, min <= 1 ? `Completá ${nombre}` : `${capitalizar(nombre)}: mínimo ${min} caracteres`)
+    .min(1, `Completá ${nombre}`)
+    .min(min, `${capitalizar(nombre)}: mínimo ${min} caracteres`)
     .max(max, `${capitalizar(nombre)}: máximo ${max} caracteres`);
 
 export const textoOpcional = (max: number, nombre = "este campo") =>

@@ -4,12 +4,13 @@ import { useActionState } from "react";
 import { guardarCliente } from "@/app/admin/clientes/acciones";
 import { BotonEnviar } from "@/components/ui/BotonEnviar";
 import type { EstadoAccion } from "@/lib/tipos";
+import { Formulario } from "@/components/ui/Formulario";
 
 export function FormCliente({ c, puedeEditar }: { c: { id: string; nombre: string; apellido: string | null; telefono: string | null; documento: string | null; notas_internas: string | null }; puedeEditar: boolean }) {
   const [estado, accion] = useActionState<EstadoAccion, FormData>(guardarCliente, {});
   const err = (k: string) => estado.errores?.[k]?.[0];
   return (
-    <form action={accion} className="space-y-3 text-sm">
+    <Formulario accion={accion} className="space-y-3 text-sm">
       <input type="hidden" name="id" value={c.id} />
       <fieldset disabled={!puedeEditar} className="space-y-3">
         <div className="grid gap-3 sm:grid-cols-2">
@@ -26,6 +27,6 @@ export function FormCliente({ c, puedeEditar }: { c: { id: string; nombre: strin
           <BotonEnviar className="btn btn-primario btn-chico">Guardar</BotonEnviar>
         </div>
       ) : <p className="text-xs text-tinta-suave">Necesitás el permiso «Editar clientes» para modificar.</p>}
-    </form>
+    </Formulario>
   );
 }

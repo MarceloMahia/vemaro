@@ -232,7 +232,8 @@ export async function obtenerMetodos(): Promise<{ pago: MetodoPago[]; entrega: M
   cacheLife("tienda");
   const sb = clientePublico();
   const [pago, entrega] = await Promise.all([
-    sb.from("metodos_pago").select("*").eq("activo", true).order("orden"),
+    // Solo medios manuales hasta que se conecte un proveedor de pago online (docs/05-pagos-y-envios.md)
+    sb.from("metodos_pago").select("*").eq("activo", true).eq("proveedor", "manual").order("orden"),
     sb.from("metodos_entrega").select("*").eq("activo", true).order("orden"),
   ]);
   return {

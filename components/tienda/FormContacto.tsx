@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { enviarContacto } from "@/app/(tienda)/acciones";
 import { BotonEnviar } from "@/components/ui/BotonEnviar";
 import type { EstadoAccion } from "@/lib/tipos";
+import { Formulario } from "@/components/ui/Formulario";
 
 /** Formulario de contacto (del sitio anterior). Ahora los mensajes quedan en el panel, no en un servicio externo. */
 export function FormContacto({ asunto }: { asunto?: string }) {
@@ -13,7 +14,7 @@ export function FormContacto({ asunto }: { asunto?: string }) {
     return <p role="status" className="rounded-xl bg-exito-suave px-5 py-4 text-exito">{estado.mensaje}</p>;
   }
   return (
-    <form action={accion} className="space-y-4" noValidate>
+    <Formulario accion={accion} className="space-y-4" noValidate>
       {estado.error && !estado.errores && <p role="alert" className="rounded-xl bg-peligro-suave px-4 py-3 text-sm text-peligro">{estado.error}</p>}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
@@ -53,6 +54,6 @@ export function FormContacto({ asunto }: { asunto?: string }) {
         <input id="c-sitio" name="sitio_web" tabIndex={-1} autoComplete="off" />
       </div>
       <BotonEnviar enviando="Enviando…">Enviar mensaje</BotonEnviar>
-    </form>
+    </Formulario>
   );
 }

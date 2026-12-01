@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { suscribirNewsletter } from "@/app/(tienda)/acciones";
 import { BotonEnviar } from "@/components/ui/BotonEnviar";
 import type { EstadoAccion } from "@/lib/tipos";
+import { Formulario } from "@/components/ui/Formulario";
 
 export function FormNewsletter({ id = "newsletter", invertido = false }: { id?: string; invertido?: boolean }) {
   const [estado, accion] = useActionState<EstadoAccion, FormData>(suscribirNewsletter, {});
@@ -15,7 +16,7 @@ export function FormNewsletter({ id = "newsletter", invertido = false }: { id?: 
     );
   }
   return (
-    <form action={accion} className="flex flex-col gap-2 sm:flex-row" noValidate>
+    <Formulario accion={accion} className="flex flex-col gap-2 sm:flex-row" noValidate>
       <label htmlFor={`${id}-email`} className="sr-only">Tu email</label>
       <input
         id={`${id}-email`}
@@ -32,6 +33,6 @@ export function FormNewsletter({ id = "newsletter", invertido = false }: { id?: 
       {estado.error && (
         <p id={`${id}-error`} className="error-campo sm:basis-full" role="alert">{estado.error}</p>
       )}
-    </form>
+    </Formulario>
   );
 }

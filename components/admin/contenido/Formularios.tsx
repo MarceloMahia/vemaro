@@ -7,6 +7,7 @@ import { CampoImagen } from "@/components/admin/SubirImagen";
 import { BotonEnviar } from "@/components/ui/BotonEnviar";
 import { Markdown } from "@/components/ui/Markdown";
 import type { Bloque, EstadoAccion, Pagina } from "@/lib/tipos";
+import { Formulario } from "@/components/ui/Formulario";
 
 const ICONOS_BENEFICIOS: [string, string][] = [["hand", "Mano"], ["leaf", "Hoja"], ["truck", "Camión"], ["lock", "Candado"], ["gift", "Regalo"], ["flame", "Llama"], ["corazon", "Corazón"], ["tarjeta", "Tarjeta"], ["reloj", "Reloj"], ["brillo", "Brillo"]];
 
@@ -27,7 +28,7 @@ export function FormBloque({ clave, bloque, campos }: { clave: string; bloque?: 
   const items = (datos.items as { icono: string; titulo: string; texto: string }[] | undefined) ?? [];
   const pasos = (datos.pasos as string[] | undefined) ?? [];
   return (
-    <form action={accion} className="space-y-4">
+    <Formulario accion={accion} className="space-y-4">
       <input type="hidden" name="clave" value={clave} />
       <div className="grid gap-4 sm:grid-cols-2">
         {campos.includes("titulo") && <div className="sm:col-span-2"><Texto nombre="titulo" etiqueta="Título" valor={bloque?.titulo} /></div>}
@@ -69,7 +70,7 @@ export function FormBloque({ clave, bloque, campos }: { clave: string; bloque?: 
         <span role="status" className={`text-sm ${estado.error ? "text-peligro" : "text-exito"}`}>{estado.error ?? estado.mensaje}</span>
         <BotonEnviar className="btn btn-primario btn-chico">Guardar</BotonEnviar>
       </div>
-    </form>
+    </Formulario>
   );
 }
 
@@ -84,7 +85,7 @@ export function FormPagina({ pagina }: { pagina?: Pagina }) {
   const [vista, setVista] = useState(false);
   const err = (k: string) => estado.errores?.[k]?.[0];
   return (
-    <form action={accion} className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
+    <Formulario accion={accion} className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="space-y-4 rounded-xl border border-linea bg-superficie p-5 shadow-suave">
         {pagina && <input type="hidden" name="slug_original" value={pagina.slug} />}
         <label className="block"><span className="rotulo">Título</span><input name="titulo" defaultValue={pagina?.titulo} className="campo" aria-invalid={!!err("titulo")} />{err("titulo") && <span className="error-campo block">{err("titulo")}</span>}</label>
@@ -111,6 +112,6 @@ export function FormPagina({ pagina }: { pagina?: Pagina }) {
         <span role="status" className={`block text-sm ${estado.error ? "text-peligro" : "text-exito"}`}>{estado.error ?? estado.mensaje}</span>
         <BotonEnviar className="btn btn-primario w-full">Guardar página</BotonEnviar>
       </aside>
-    </form>
+    </Formulario>
   );
 }

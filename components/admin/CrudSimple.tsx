@@ -7,6 +7,7 @@ import { BotonEnviar } from "@/components/ui/BotonEnviar";
 import { Icono } from "@/components/ui/Icono";
 import type { EstadoAccion } from "@/lib/tipos";
 import { CampoImagen } from "./SubirImagen";
+import { Formulario } from "@/components/ui/Formulario";
 
 export type Campo =
   | { nombre: string; etiqueta: string; tipo: "texto" | "area" | "numero" | "dinero" | "fecha" | "color" | "url"; requerido?: boolean; ayuda?: string; soloAlta?: boolean; ancho?: "completo" | "mitad" }
@@ -114,7 +115,7 @@ export function CrudSimple({
 
       <dialog ref={dialogo} onClose={() => setEditando(null)} className="m-auto max-h-[92dvh] w-[min(40rem,94vw)] rounded-2xl border border-linea bg-superficie p-0 text-tinta shadow-fuerte backdrop:bg-black/40" aria-label={editando?.[clave] ? "Editar" : nuevoTexto}>
         {editando && (
-          <Formulario key={String(editando[clave] ?? "nuevo")} tabla={tabla} fila={editando} clave={clave} campos={campos} valoresFijos={valoresFijos}
+          <FormularioRegistro key={String(editando[clave] ?? "nuevo")} tabla={tabla} fila={editando} clave={clave} campos={campos} valoresFijos={valoresFijos}
             alTerminar={(texto) => { setEditando(null); setAviso({ tipo: "ok", texto }); router.refresh(); }} alCancelar={() => setEditando(null)} />
         )}
       </dialog>
@@ -122,7 +123,7 @@ export function CrudSimple({
   );
 }
 
-function Formulario({ tabla, fila, clave, campos, valoresFijos, alTerminar, alCancelar }: {
+function FormularioRegistro({ tabla, fila, clave, campos, valoresFijos, alTerminar, alCancelar }: {
   tabla: string; fila: Fila; clave: string; campos: Campo[]; valoresFijos?: Record<string, string>; alTerminar: (t: string) => void; alCancelar: () => void;
 }) {
   const esNuevo = fila[clave] === undefined;
@@ -135,7 +136,7 @@ function Formulario({ tabla, fila, clave, campos, valoresFijos, alTerminar, alCa
   const err = (c: string) => estado.errores?.[c]?.[0];
 
   return (
-    <form action={accion} className="flex max-h-[92dvh] flex-col" noValidate>
+    <Formulario accion={accion} className="flex max-h-[92dvh] flex-col" noValidate>
       <div className="flex items-center justify-between border-b border-linea px-6 py-4">
         <h2 className="font-medium">{esNuevo ? "Nuevo" : "Editar"}</h2>
         <button type="button" className="btn btn-fantasma btn-icono" onClick={alCancelar} aria-label="Cerrar"><Icono nombre="cerrar" /></button>
@@ -201,7 +202,7 @@ function Formulario({ tabla, fila, clave, campos, valoresFijos, alTerminar, alCa
         <button type="button" className="btn btn-fantasma" onClick={alCancelar}>Cancelar</button>
         <BotonEnviar>Guardar</BotonEnviar>
       </div>
-    </form>
+    </Formulario>
   );
 }
 

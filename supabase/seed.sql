@@ -257,7 +257,7 @@ begin
   for i in 1..12 loop
     tok := gen_random_uuid();
     select v.id into var from public.variantes v join public.productos p on p.id = v.producto_id
-    where p.estado = 'publicado' and v.activa and (p.modo_stock <> 'inmediato' or v.stock > 2)
+    where p.estado = 'publicado' and v.activa and not p.personalizacion_obligatoria and (p.modo_stock <> 'inmediato' or v.stock > 2)
     order by md5(i::text || v.id::text) limit 1;
     perform public.carrito_agregar(tok, var, 1 + (i % 2), '');
     r := public.crear_pedido(tok, jsonb_build_object(

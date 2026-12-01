@@ -13,6 +13,7 @@ import {
 import { BotonEnviar } from "@/components/ui/BotonEnviar";
 import { Icono } from "@/components/ui/Icono";
 import type { EstadoAccion } from "@/lib/tipos";
+import { Formulario } from "@/components/ui/Formulario";
 
 function Campo({ id, etiqueta, tipo = "text", auto, error, ayuda, requerido = true, extra }: {
   id: string; etiqueta: string; tipo?: string; auto?: string; error?: string; ayuda?: string; requerido?: boolean; extra?: React.ReactNode;
@@ -50,7 +51,7 @@ export function FormIngreso({ siguiente }: { siguiente?: string }) {
   const [pendiente, iniciar] = useTransition();
   const err = (c: string) => estado.errores?.[c]?.[0];
   return (
-    <form action={accion} className="space-y-4" noValidate>
+    <Formulario accion={accion} className="space-y-4" noValidate>
       <ErrorGeneral estado={estado} />
       {estado.reenviar && (
         <div className="text-sm">
@@ -69,7 +70,7 @@ export function FormIngreso({ siguiente }: { siguiente?: string }) {
       <Campo id="contrasena" etiqueta="Contraseña" tipo="password" auto="current-password" error={err("contrasena")}
         extra={<Link href="/recuperar" className="text-sm text-salvia hover:underline">¿La olvidaste?</Link>} />
       <BotonEnviar className="btn btn-primario w-full" enviando="Ingresando…">Ingresar</BotonEnviar>
-    </form>
+    </Formulario>
   );
 }
 
@@ -87,7 +88,7 @@ export function FormRegistro() {
     );
   }
   return (
-    <form action={accion} className="space-y-4" noValidate>
+    <Formulario accion={accion} className="space-y-4" noValidate>
       <ErrorGeneral estado={estado} />
       <div className="grid gap-4 sm:grid-cols-2">
         <Campo id="nombre" etiqueta="Nombre" auto="given-name" error={err("nombre")} />
@@ -102,7 +103,7 @@ export function FormRegistro() {
       </label>
       {err("acepta") && <p className="error-campo">{err("acepta")}</p>}
       <BotonEnviar className="btn btn-primario w-full" enviando="Creando cuenta…">Crear cuenta</BotonEnviar>
-    </form>
+    </Formulario>
   );
 }
 
@@ -110,11 +111,11 @@ export function FormRecuperar() {
   const [estado, accion] = useActionState<EstadoAccion, FormData>(recuperar, {});
   if (estado.ok) return <p role="status" className="rounded-xl bg-exito-suave px-4 py-3 text-sm text-exito">{estado.mensaje}</p>;
   return (
-    <form action={accion} className="space-y-4" noValidate>
+    <Formulario accion={accion} className="space-y-4" noValidate>
       <ErrorGeneral estado={estado} />
       <Campo id="email" etiqueta="Email de tu cuenta" tipo="email" auto="email" />
       <BotonEnviar className="btn btn-primario w-full" enviando="Enviando…">Enviarme el enlace</BotonEnviar>
-    </form>
+    </Formulario>
   );
 }
 
@@ -122,11 +123,11 @@ export function FormRestablecer() {
   const [estado, accion] = useActionState<EstadoAccion, FormData>(restablecer, {});
   const err = (c: string) => estado.errores?.[c]?.[0];
   return (
-    <form action={accion} className="space-y-4" noValidate>
+    <Formulario accion={accion} className="space-y-4" noValidate>
       <ErrorGeneral estado={estado} />
       <Campo id="contrasena" etiqueta="Nueva contraseña" tipo="password" auto="new-password" error={err("contrasena")} ayuda="Mínimo 8 caracteres, con letras y números." />
       <Campo id="confirmar" etiqueta="Repetí la nueva contraseña" tipo="password" auto="new-password" error={err("confirmar")} />
       <BotonEnviar className="btn btn-primario w-full" enviando="Guardando…">Guardar contraseña</BotonEnviar>
-    </form>
+    </Formulario>
   );
 }

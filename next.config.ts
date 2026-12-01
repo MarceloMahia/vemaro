@@ -5,6 +5,8 @@ const supabase = new URL(supabaseUrl);
 const esDesarrollo = process.env.NODE_ENV !== "production";
 // Supabase local corre en 127.0.0.1: solo en ese caso se permite optimizar imágenes desde una IP local.
 const supabaseLocal = ["127.0.0.1", "localhost"].includes(supabase.hostname);
+// HSTS y upgrade-insecure-requests solo cuando el sitio se sirve por HTTPS (en local, `next start` usa http).
+const sitioHttps = (process.env.NEXT_PUBLIC_SITE_URL ?? "").startsWith("https://");
 
 // CSP sin nonces: Cache Components prerenderiza el HTML (ver docs de Next, "Without Nonces").
 const csp = [
@@ -19,7 +21,7 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  ...(esDesarrollo ? [] : ["upgrade-insecure-requests"]),
+  ...(sitioHttps ? ["upgrade-insecure-requests"] : []),
 ].join("; ");
 
 const encabezadosSeguridad = [
@@ -28,7 +30,7 @@ const encabezadosSeguridad = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
-  ...(esDesarrollo ? [] : [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }]),
+  ...(sitioHttps ? [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }] : []),
 ];
 
 const nextConfig: NextConfig = {

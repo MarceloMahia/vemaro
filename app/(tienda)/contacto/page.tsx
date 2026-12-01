@@ -42,7 +42,7 @@ export default async function PaginaContacto(props: PageProps<"/contacto">) {
         </div>
         <div className="tarjeta p-6 sm:p-8">
           <h2 className="mb-6 font-display text-3xl">Envianos un mensaje</h2>
-          <Suspense fallback={<FormContacto />}>
+          <Suspense fallback={<div className="esqueleto h-96" aria-label="Cargando" />}>
             <ConAsunto searchParams={props.searchParams} />
           </Suspense>
         </div>

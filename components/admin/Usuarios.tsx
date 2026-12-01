@@ -5,13 +5,14 @@ import { asignarRol, borrarRol, crearRol, guardarPermisos } from "@/app/admin/us
 import { BotonEnviar } from "@/components/ui/BotonEnviar";
 import type { EstadoAccion } from "@/lib/tipos";
 import { BotonAccion } from "./BotonAccion";
+import { Formulario } from "@/components/ui/Formulario";
 
 type Rol = { codigo: string; nombre: string; descripcion: string | null; es_sistema: boolean };
 
 export function FilaUsuario({ id, rol, activo, roles, esYo }: { id: string; rol: string; activo: boolean; roles: Rol[]; esYo: boolean }) {
   const [estado, accion] = useActionState<EstadoAccion, FormData>(asignarRol, {});
   return (
-    <form action={accion} className="flex flex-wrap items-center justify-end gap-2">
+    <Formulario accion={accion} className="flex flex-wrap items-center justify-end gap-2">
       <input type="hidden" name="usuario" value={id} />
       <select name="rol" defaultValue={rol} className="campo min-h-9 w-auto py-1 text-sm" disabled={esYo} aria-label="Rol">
         {roles.map((r) => <option key={r.codigo} value={r.codigo}>{r.nombre}</option>)}
@@ -20,7 +21,7 @@ export function FilaUsuario({ id, rol, activo, roles, esYo }: { id: string; rol:
       {!esYo && <BotonEnviar className="btn btn-secundario btn-chico">Guardar</BotonEnviar>}
       {esYo && <span className="text-xs text-tinta-suave">(tu cuenta)</span>}
       {(estado.error || estado.ok) && <span role="status" className={`w-full text-right text-xs ${estado.error ? "text-peligro" : "text-exito"}`}>{estado.error ?? estado.mensaje}</span>}
-    </form>
+    </Formulario>
   );
 }
 
@@ -29,7 +30,7 @@ export function PermisosRol({ rol, permisos, marcados }: { rol: Rol; permisos: {
   const fijo = rol.codigo === "admin" || rol.codigo === "cliente";
   const grupos = [...new Set(permisos.map((p) => p.grupo))];
   return (
-    <form action={accion} className="space-y-4">
+    <Formulario accion={accion} className="space-y-4">
       <input type="hidden" name="rol" value={rol.codigo} />
       {rol.codigo === "admin" && <p className="text-sm text-tinta-suave">El administrador siempre tiene todos los permisos.</p>}
       {rol.codigo === "cliente" && <p className="text-sm text-tinta-suave">Los clientes no entran al panel: solo ven su cuenta, carrito e historial.</p>}
@@ -55,19 +56,19 @@ export function PermisosRol({ rol, permisos, marcados }: { rol: Rol; permisos: {
           <BotonEnviar className="btn btn-primario btn-chico">Guardar permisos</BotonEnviar>
         </div>
       )}
-    </form>
+    </Formulario>
   );
 }
 
 export function NuevoRol() {
   const [estado, accion] = useActionState<EstadoAccion, FormData>(crearRol, {});
   return (
-    <form action={accion} className="grid gap-3 sm:grid-cols-[10rem_1fr_2fr_auto] sm:items-end">
+    <Formulario accion={accion} className="grid gap-3 sm:grid-cols-[10rem_1fr_2fr_auto] sm:items-end">
       <label className="block"><span className="rotulo">Código</span><input name="codigo" className="campo" placeholder="ventas" /></label>
       <label className="block"><span className="rotulo">Nombre</span><input name="nombre" className="campo" placeholder="Ventas" /></label>
       <label className="block"><span className="rotulo">Descripción</span><input name="descripcion" className="campo" placeholder="Atiende pedidos y clientes" /></label>
       <BotonEnviar className="btn btn-secundario">Crear rol</BotonEnviar>
       {(estado.error || estado.ok) && <p role="status" className={`text-sm sm:col-span-4 ${estado.error ? "text-peligro" : "text-exito"}`}>{estado.error ?? estado.mensaje}</p>}
-    </form>
+    </Formulario>
   );
 }

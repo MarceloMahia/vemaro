@@ -5,6 +5,7 @@ import { guardarConfiguracion } from "@/app/admin/configuracion/acciones";
 import { CampoImagen } from "@/components/admin/SubirImagen";
 import { BotonEnviar } from "@/components/ui/BotonEnviar";
 import type { Configuracion, EstadoAccion } from "@/lib/tipos";
+import { Formulario } from "@/components/ui/Formulario";
 
 function Campo({ n, e, v, ayuda, area, tipo = "text", errores }: { n: keyof Configuracion; e: string; v?: string | number | null; ayuda?: string; area?: boolean; tipo?: string; errores?: Record<string, string[] | undefined> }) {
   const error = errores?.[n]?.[0];
@@ -24,7 +25,7 @@ function Bloque({ titulo, children }: { titulo: string; children: React.ReactNod
 export function FormConfiguracion({ c }: { c: Configuracion }) {
   const [estado, accion] = useActionState<EstadoAccion, FormData>(guardarConfiguracion, {});
   return (
-    <form action={accion} className="space-y-6 pb-24">
+    <Formulario accion={accion} className="space-y-6 pb-24">
       {estado.error && <p role="alert" className="rounded-xl bg-peligro-suave px-4 py-3 text-sm text-peligro">{estado.error}</p>}
       {estado.ok && <p role="status" className="rounded-xl bg-exito-suave px-4 py-3 text-sm text-exito">{estado.mensaje}</p>}
       <Bloque titulo="Negocio">
@@ -71,6 +72,6 @@ export function FormConfiguracion({ c }: { c: Configuracion }) {
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-linea bg-superficie/95 px-4 py-3 lg:left-64">
         <div className="mx-auto flex max-w-7xl justify-end"><BotonEnviar>Guardar configuración</BotonEnviar></div>
       </div>
-    </form>
+    </Formulario>
   );
 }

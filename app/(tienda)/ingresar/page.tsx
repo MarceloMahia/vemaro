@@ -14,7 +14,7 @@ export default function PaginaIngresar(props: PageProps<"/ingresar">) {
       bajada="Seguí tus pedidos, guardá tus direcciones y comprá más rápido."
       pie={<>¿No tenés cuenta? <Link href="/registro" className="font-medium text-salvia underline underline-offset-4">Creala en un minuto</Link>. También podés comprar sin cuenta.</>}
     >
-      <Suspense fallback={<FormIngreso />}>
+      <Suspense fallback={<div className="esqueleto h-64" aria-label="Cargando" />}>
         <ConParametros searchParams={props.searchParams} />
       </Suspense>
     </MarcoAcceso>

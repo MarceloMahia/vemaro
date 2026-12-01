@@ -27,8 +27,17 @@ export async function generateMetadata(props: PageProps<"/categoria/[slug]">): P
   };
 }
 
-export default async function PaginaCategoria(props: PageProps<"/categoria/[slug]">) {
-  const { slug } = await props.params;
+export default function PaginaCategoria(props: PageProps<"/categoria/[slug]">) {
+  // params se lee dentro del límite de carga (Partial Prefetching): la estructura de la página no queda atada a una categoría
+  return (
+    <Suspense fallback={<div className="contenedor py-8 sm:py-12"><div className="esqueleto mb-10 h-28 max-w-xl" /><EsqueletoCatalogo /></div>}>
+      <Categoria params={props.params} searchParams={props.searchParams} />
+    </Suspense>
+  );
+}
+
+async function Categoria({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<BusquedaUrl> }) {
+  const { slug } = await params;
   const categorias = await obtenerCategorias();
   const ruta = rutaCategoria(categorias, slug);
   const actual = ruta.at(-1);
@@ -59,7 +68,7 @@ export default async function PaginaCategoria(props: PageProps<"/categoria/[slug
         )}
       </header>
       <Suspense fallback={<EsqueletoCatalogo />}>
-        <Resultados slug={slug} searchParams={props.searchParams} />
+        <Resultados slug={slug} searchParams={searchParams} />
       </Suspense>
     </div>
   );

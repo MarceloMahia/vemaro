@@ -648,6 +648,10 @@ begin
   if not found then
     raise exception 'Elegí un medio de pago' using errcode = '22023';
   end if;
+  -- Los proveedores online (Mercado Pago) necesitan su integración: hasta entonces no se aceptan (ver docs/05)
+  if v_pago.proveedor <> 'manual' then
+    raise exception '«%» todavía no está disponible. Elegí otro medio de pago.', v_pago.nombre using errcode = '22023';
+  end if;
   if v_pago.solo_retiro and v_entrega.tipo <> 'retiro' then
     raise exception '«%» solo está disponible para retiro', v_pago.nombre using errcode = '22023';
   end if;
