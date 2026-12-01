@@ -24,7 +24,7 @@ const AYUDA: Partial<Record<EstadoPedido, string>> = {
 export function CambiarEstado({ id, siguientes }: { id: string; siguientes: EstadoPedido[] }) {
   const [estado, accion] = useActionState<EstadoAccion, FormData>(cambiarEstadoPedido, {});
   const [elegido, setElegido] = useState<EstadoPedido | "">(siguientes.find((s) => s !== "cancelado") ?? "");
-  if (siguientes.length === 0) return <p className="text-sm text-tinta-suave">Este pedido ya está cerrado.</p>;
+  if (siguientes.length === 0) return <div className="space-y-1"><Mensaje estado={estado} /><p className="text-sm text-tinta-suave">Este pedido ya está cerrado.</p></div>;
   return (
     <form action={accion} className="space-y-3">
       <input type="hidden" name="id" value={id} />
