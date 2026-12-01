@@ -12,6 +12,7 @@ update public.configuracion set
   eslogan = 'Velas de soja y artesanías de yeso, hechas a mano',
   descripcion = 'Velas aromáticas de soja, velas decorativas, figuras y objetos de yeso hechos a mano. Regalos, souvenirs y piezas personalizadas.',
   instagram = 'tiendavemaro',
+  tiktok = 'tiendavemaro',
   whatsapp_mensaje = '¡Hola Vemaro! Quería hacer una consulta.',
   palabras_clave = 'velas artesanales, velas aromáticas, velas de soja, artesanías de yeso, decoración artesanal, souvenirs, regalos'
 where id = 1 and nombre_comercial = 'Mi tienda';

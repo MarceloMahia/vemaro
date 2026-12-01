@@ -1,0 +1,410 @@
+import Link from "next/link";
+import { EncabezadoSeccion, GrillaProductos } from "@/components/tienda/Seccion";
+import { JsonLd } from "@/components/tienda/JsonLd";
+import { TarjetaProducto } from "@/components/tienda/TarjetaProducto";
+import { Foto } from "@/components/ui/Foto";
+import { Icono } from "@/components/ui/Icono";
+import { armarArbol } from "@/lib/categorias";
+import {
+  buscarCatalogo,
+  obtenerBanners,
+  obtenerBloques,
+  obtenerCategorias,
+  obtenerConfiguracion,
+  obtenerGaleria,
+  obtenerTestimonios,
+  type Banner,
+} from "@/lib/repos/publico";
+import { ldNegocio, ldSitio } from "@/lib/seo";
+import type { Bloque, TarjetaProducto as Tarjeta } from "@/lib/tipos";
+import { enlaceWhatsapp } from "@/lib/whatsapp";
+
+export default async function Inicio() {
+  const [config, bloques, banners, categorias, destacados, ofertas, novedades, masVendidos, galeria, testimonios] =
+    await Promise.all([
+      obtenerConfiguracion(),
+      obtenerBloques(),
+      obtenerBanners(),
+      obtenerCategorias(),
+      buscarCatalogo({ solo_destacados: true, por_pagina: 8 }),
+      buscarCatalogo({ solo_ofertas: true, por_pagina: 4, orden: "destacados" }),
+      buscarCatalogo({ orden: "recientes", por_pagina: 8 }),
+      buscarCatalogo({ orden: "mas_vendidos", por_pagina: 4 }),
+      obtenerGaleria(),
+      obtenerTestimonios(),
+    ]);
+
+  const raices = armarArbol(categorias).filter((c) => c.cantidad > 0);
+  const portadasCategorias = await Promise.all(
+    raices.slice(0, 4).map(async (c) => {
+      if (c.imagen_url) return c.imagen_url;
+      const r = await buscarCatalogo({ categoria: c.slug, por_pagina: 4, orden: "destacados" });
+      return r.items.find((i) => i.imagenes[0])?.imagenes[0].url ?? null;
+    }),
+  );
+  const wa = enlaceWhatsapp(config.whatsapp, "¡Hola! Quiero hacer un pedido personalizado.");
+  const fotosPortada = destacados.items.flatMap((p) => p.imagenes.slice(0, 1)).slice(0, 3);
+
+  return (
+    <>
+      <JsonLd datos={[ldNegocio(config), ldSitio(config)]} />
+
+      {banners.length > 0 ? (
+        <Banners banners={banners} />
+      ) : (
+        <Portada bloque={bloques.portada} fotos={fotosPortada.map((f) => f.url)} nombre={config.nombre_comercial} />
+      )}
+
+      {bloques.beneficios && <Beneficios bloque={bloques.beneficios} />}
+
+      {raices.length > 0 && (
+        <section className="contenedor mt-20 sm:mt-28" aria-labelledby="titulo-categorias">
+          <EncabezadoSeccion id="titulo-categorias" etiqueta="Explorá" titulo="Categorías" enlace={{ href: "/productos", texto: "Ver toda la tienda" }} />
+          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+            {raices.slice(0, 4).map((c, i) => (
+              <Link key={c.id} href={`/categoria/${c.slug}`} className="group block">
+                <div className="arco relative aspect-[3/4] bg-superficie-2">
+                  <Foto src={portadasCategorias[i]} alt={c.nombre} sizes="(min-width: 1024px) 24vw, 48vw" className="transition duration-700 group-hover:scale-[1.04]" />
+                  <span className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/0 to-black/0" />
+                  <span className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
+                    <span className="block font-display text-2xl leading-tight sm:text-3xl">{c.nombre}</span>
+                    <span className="text-xs tracking-[0.18em] uppercase opacity-85">{c.cantidad} {c.cantidad === 1 ? "pieza" : "piezas"}</span>
+                  </span>
+                </div>
+                {c.hijas.length > 0 && (
+                  <p className="mt-3 line-clamp-2 text-sm text-tinta-suave">{c.hijas.map((h) => h.nombre).join(" · ")}</p>
+                )}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {destacados.items.length > 0 && (
+        <SeccionProductos id="destacados" etiqueta="Selección del taller" titulo="Destacados" productos={destacados.items} enlace={{ href: "/productos?orden=destacados", texto: "Ver todos" }} />
+      )}
+
+      {ofertas.items.length > 0 && (
+        <section className="mt-20 sm:mt-28" aria-labelledby="titulo-ofertas">
+          <div className="bg-arcilla-suave/70 py-14 sm:py-20">
+            <div className="contenedor">
+              <EncabezadoSeccion id="titulo-ofertas" etiqueta="Por tiempo limitado" titulo="Ofertas y promociones" enlace={{ href: "/productos?solo_ofertas=1", texto: "Ver todas las ofertas" }} />
+              <GrillaProductos>
+                {ofertas.items.map((p) => <TarjetaProducto key={p.id} p={p} />)}
+              </GrillaProductos>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {bloques.personalizados && <Personalizados bloque={bloques.personalizados} whatsapp={wa} />}
+
+      {novedades.items.length > 0 && (
+        <SeccionProductos id="novedades" etiqueta="Recién salidas del taller" titulo="Novedades" productos={novedades.items.slice(0, 4)} enlace={{ href: "/productos?orden=recientes", texto: "Ver novedades" }} />
+      )}
+
+      {masVendidos.items.some((p) => p.ventas > 0) && (
+        <SeccionProductos id="mas-vendidos" etiqueta="Los que más se llevan" titulo="Más vendidos" productos={masVendidos.items.filter((p) => p.ventas > 0)} enlace={{ href: "/productos?orden=mas_vendidos", texto: "Ver ranking" }} />
+      )}
+
+      {bloques.nosotros_resumen && <Nosotros bloque={bloques.nosotros_resumen} />}
+
+      {galeria.length > 0 && (
+        <section className="contenedor mt-20 sm:mt-28" aria-labelledby="titulo-galeria">
+          <EncabezadoSeccion id="titulo-galeria" etiqueta="Galería" titulo={bloques.galeria?.titulo ?? "Trabajos realizados"} bajada={bloques.galeria?.subtitulo} />
+          <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+            {galeria.slice(0, 6).map((g, i) => (
+              <li key={g.id} className={`relative overflow-hidden rounded-[var(--radius-pieza)] bg-superficie-2 ${i === 0 ? "row-span-2 aspect-[3/4] md:aspect-auto" : "aspect-square"}`}>
+                <figure className="h-full">
+                  <Foto src={g.imagen_url} alt={g.titulo ?? "Trabajo realizado"} sizes="(min-width: 768px) 32vw, 48vw" />
+                  {(g.titulo || g.descripcion) && (
+                    <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent p-3 text-sm text-white">
+                      {g.titulo && <span className="block font-medium">{g.titulo}</span>}
+                      {g.descripcion && <span className="block text-xs opacity-85">{g.descripcion}</span>}
+                    </figcaption>
+                  )}
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {testimonios.length > 0 && (
+        <section className="mt-20 sm:mt-28" aria-labelledby="titulo-testimonios">
+          <div className="contenedor">
+            <EncabezadoSeccion id="titulo-testimonios" etiqueta="Testimonios" titulo={bloques.testimonios?.titulo ?? "Lo que dicen de nosotros"} />
+            <ul className="desplazable -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+              {testimonios.map((t) => (
+                <li key={t.id} className="tarjeta flex w-[82%] shrink-0 flex-col p-6 sm:w-auto">
+                  <p className="flex gap-0.5 text-arcilla" aria-label={`${t.calificacion} de 5 estrellas`}>
+                    {Array.from({ length: 5 }, (_, i) => (
+                      <Icono key={i} nombre={i < t.calificacion ? "estrella" : "estrella_vacia"} tamano={16} />
+                    ))}
+                  </p>
+                  <blockquote className="mt-4 flex-1 font-display text-xl leading-snug">“{t.texto}”</blockquote>
+                  <p className="mt-4 text-sm text-tinta-suave">
+                    <span className="font-medium text-tinta">{t.nombre}</span>
+                    {t.ubicacion && ` · ${t.ubicacion}`}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      <Contacto
+        whatsapp={enlaceWhatsapp(config.whatsapp, config.whatsapp_mensaje ?? "¡Hola! Quería hacer una consulta.")}
+        email={config.email}
+        horarios={config.horarios}
+        instagram={config.instagram}
+        tiktok={config.tiktok}
+      />
+    </>
+  );
+}
+
+function Portada({ bloque, fotos, nombre }: { bloque?: Bloque; fotos: string[]; nombre: string }) {
+  const datos = (bloque?.datos ?? {}) as { etiqueta?: string; enlace_secundario_texto?: string; enlace_secundario_url?: string };
+  const principal = bloque?.imagen_url ?? fotos[0] ?? null;
+  const secundarias = fotos.filter((f) => f !== principal).slice(0, 2);
+  return (
+    <section className="grano overflow-hidden" aria-labelledby="titulo-portada">
+      <div className="contenedor grid items-center gap-10 py-10 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-24">
+        <div className="aparecer order-2 lg:order-1">
+          <p className="etiqueta mb-5 flex items-center gap-2">
+            <span className="inline-block h-px w-8 bg-tinta-suave/60" />
+            {datos.etiqueta ?? "Hecho a mano"}
+          </p>
+          <h1 id="titulo-portada" className="titulo-display text-[2.75rem] sm:text-6xl lg:text-7xl">
+            {bloque?.titulo ?? nombre}
+          </h1>
+          {bloque?.subtitulo && <p className="mt-6 max-w-xl text-lg text-tinta-suave">{bloque.subtitulo}</p>}
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link href={bloque?.enlace_url ?? "/productos"} className="btn btn-primario px-7">
+              {bloque?.enlace_texto ?? "Ver la tienda"}
+            </Link>
+            {datos.enlace_secundario_url && (
+              <Link href={datos.enlace_secundario_url} className="btn btn-secundario px-7">
+                {datos.enlace_secundario_texto ?? "Saber más"}
+              </Link>
+            )}
+          </div>
+        </div>
+        <div className="relative order-1 mx-auto w-full max-w-md lg:order-2 lg:max-w-none">
+          <div className="arco relative ml-auto aspect-[4/5] w-[78%] bg-superficie-2 shadow-fuerte">
+            <Foto src={principal} alt={bloque?.titulo ?? nombre} sizes="(min-width: 1024px) 38vw, 70vw" prioridad />
+          </div>
+          {secundarias[0] && (
+            <div className="absolute bottom-[8%] left-0 aspect-square w-[38%] overflow-hidden rounded-[var(--radius-pieza)] border-4 border-fondo bg-superficie-2 shadow-suave">
+              <Foto src={secundarias[0]} alt="" sizes="20vw" />
+            </div>
+          )}
+          <Sello />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Sello circular «hecho a mano» (detalle artesanal de la portada). */
+function Sello() {
+  return (
+    <svg viewBox="0 0 120 120" className="absolute top-[4%] left-[6%] w-[26%] animate-[spin_40s_linear_infinite] text-salvia motion-reduce:animate-none" aria-hidden="true">
+      <defs>
+        <path id="circulo-sello" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
+      </defs>
+      <circle cx="60" cy="60" r="58" fill="var(--fondo)" />
+      <text fontSize="10" letterSpacing="2.1" fill="currentColor" fontFamily="var(--font-sans)">
+        <textPath href="#circulo-sello" textLength="268" lengthAdjust="spacing">HECHO A MANO · EN TANDAS CHICAS · </textPath>
+      </text>
+      <path d="M60 40c5 6 7 10 7 14a7 7 0 0 1-14 0c0-4 2-8 7-14z" fill="currentColor" />
+      <rect x="53" y="64" width="14" height="18" rx="2" fill="currentColor" opacity="0.85" />
+    </svg>
+  );
+}
+
+function Banners({ banners }: { banners: Banner[] }) {
+  return (
+    <section aria-label="Novedades destacadas" className="contenedor pt-4 sm:pt-6">
+      <ul className="desplazable flex gap-4 overflow-x-auto rounded-[var(--radius-pieza)]">
+        {banners.map((b, i) => (
+          <li key={b.id} className="relative aspect-[4/5] w-full shrink-0 overflow-hidden rounded-[var(--radius-pieza)] bg-superficie-2 sm:aspect-[21/9]">
+            <Foto src={b.imagen_url} alt={b.titulo} sizes="100vw" prioridad={i === 0} />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent sm:bg-gradient-to-r" />
+            <div className="absolute inset-x-0 bottom-0 max-w-xl p-6 text-white sm:inset-y-0 sm:flex sm:flex-col sm:justify-center sm:p-12">
+              {i === 0 ? (
+                <h1 className="titulo-display text-4xl sm:text-6xl">{b.titulo}</h1>
+              ) : (
+                <h2 className="titulo-display text-4xl sm:text-6xl">{b.titulo}</h2>
+              )}
+              {b.subtitulo && <p className="mt-3 text-white/90 sm:text-lg">{b.subtitulo}</p>}
+              {b.enlace_url && (
+                <Link href={b.enlace_url} className="btn mt-6 self-start bg-white text-tinta hover:bg-white/90">
+                  {b.enlace_texto ?? "Ver más"}
+                </Link>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Beneficios({ bloque }: { bloque: Bloque }) {
+  const items = ((bloque.datos as { items?: { icono: string; titulo: string; texto: string }[] }).items ?? []).slice(0, 4);
+  if (!items.length) return null;
+  return (
+    <section aria-label={bloque.titulo ?? "Beneficios"} className="border-y border-linea bg-superficie/60">
+      <ul className="contenedor grid gap-x-6 gap-y-5 py-8 sm:grid-cols-2 lg:grid-cols-4">
+        {items.map((b) => (
+          <li key={b.titulo} className="flex items-start gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-salvia-suave text-salvia-fuerte">
+              <Icono nombre={b.icono} tamano={20} />
+            </span>
+            <div>
+              <p className="font-medium">{b.titulo}</p>
+              <p className="text-sm text-tinta-suave">{b.texto}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function SeccionProductos({
+  id,
+  etiqueta,
+  titulo,
+  productos,
+  enlace,
+}: {
+  id: string;
+  etiqueta: string;
+  titulo: string;
+  productos: Tarjeta[];
+  enlace: { href: string; texto: string };
+}) {
+  return (
+    <section className="contenedor mt-20 sm:mt-28" aria-labelledby={`titulo-${id}`}>
+      <EncabezadoSeccion id={`titulo-${id}`} etiqueta={etiqueta} titulo={titulo} enlace={enlace} />
+      <GrillaProductos>
+        {productos.map((p) => <TarjetaProducto key={p.id} p={p} />)}
+      </GrillaProductos>
+    </section>
+  );
+}
+
+function Personalizados({ bloque, whatsapp }: { bloque: Bloque; whatsapp: string | null }) {
+  const pasos = ((bloque.datos as { pasos?: string[] }).pasos ?? []).slice(0, 4);
+  return (
+    <section id="personalizados" className="contenedor mt-20 scroll-mt-28 sm:mt-28" aria-labelledby="titulo-personalizados">
+      <div className="grid overflow-hidden rounded-[2rem] bg-salvia text-sobre-salvia lg:grid-cols-2">
+        <div className="relative min-h-72 bg-salvia-fuerte lg:min-h-full">
+          <Foto src={bloque.imagen_url} alt={bloque.titulo ?? "Productos personalizados"} sizes="(min-width: 1024px) 45vw, 100vw" className="opacity-90" />
+        </div>
+        <div className="p-8 sm:p-12 lg:p-16">
+          <p className="etiqueta mb-3 !text-sobre-salvia/75">Personalizados</p>
+          <h2 id="titulo-personalizados" className="titulo-display text-4xl sm:text-5xl">{bloque.titulo}</h2>
+          {bloque.subtitulo && <p className="mt-4 text-lg opacity-90">{bloque.subtitulo}</p>}
+          {bloque.cuerpo && <p className="mt-4 opacity-85">{bloque.cuerpo}</p>}
+          {pasos.length > 0 && (
+            <ol className="mt-8 space-y-4">
+              {pasos.map((p, i) => (
+                <li key={p} className="flex items-start gap-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-current/40 font-display text-lg">{i + 1}</span>
+                  <span className="pt-1">{p}</span>
+                </li>
+              ))}
+            </ol>
+          )}
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link href={bloque.enlace_url ?? "/productos?personalizable=1"} className="btn bg-fondo text-tinta hover:bg-fondo/90">
+              {bloque.enlace_texto ?? "Ver personalizables"}
+            </Link>
+            {whatsapp && (
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn border-current/40 text-sobre-salvia hover:bg-white/10">
+                <Icono nombre="whatsapp" tamano={18} /> Contanos tu idea
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Nosotros({ bloque }: { bloque: Bloque }) {
+  return (
+    <section className="contenedor mt-20 grid items-center gap-10 sm:mt-28 md:grid-cols-2 lg:gap-20" aria-labelledby="titulo-nosotros">
+      <div className="arco relative mx-auto aspect-[4/5] w-full max-w-sm bg-superficie-2">
+        <Foto src={bloque.imagen_url} alt={bloque.titulo ?? "Nuestro taller"} sizes="(min-width: 768px) 40vw, 90vw" />
+      </div>
+      <div>
+        <p className="etiqueta mb-3">Nuestro taller</p>
+        <h2 id="titulo-nosotros" className="titulo-display text-4xl sm:text-5xl">{bloque.titulo}</h2>
+        {bloque.cuerpo && <p className="mt-5 text-lg text-tinta-suave">{bloque.cuerpo}</p>}
+        {bloque.enlace_url && (
+          <Link href={bloque.enlace_url} className="btn btn-secundario mt-8">{bloque.enlace_texto ?? "Conocé más"}</Link>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function Contacto({
+  whatsapp,
+  email,
+  horarios,
+  instagram,
+  tiktok,
+}: {
+  whatsapp: string | null;
+  email: string | null;
+  horarios: string | null;
+  instagram: string | null;
+  tiktok: string | null;
+}) {
+  if (!whatsapp && !email && !instagram && !tiktok) return null;
+  return (
+    <section className="contenedor mt-20 sm:mt-28" aria-labelledby="titulo-contacto">
+      <div className="tarjeta grid gap-8 p-8 sm:p-12 md:grid-cols-[1.3fr_1fr] md:items-center">
+        <div>
+          <p className="etiqueta mb-3">Contacto</p>
+          <h2 id="titulo-contacto" className="titulo-display text-4xl">¿Tenés una consulta o una idea?</h2>
+          <p className="mt-3 text-tinta-suave">
+            Te ayudamos a elegir aromas, armar un regalo o presupuestar souvenirs.
+            {horarios && <> Atendemos {horarios.charAt(0).toLowerCase() + horarios.slice(1)}.</>}
+          </p>
+        </div>
+        <div className="flex flex-col gap-3">
+          {whatsapp && (
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">
+              <Icono nombre="whatsapp" tamano={20} /> Escribinos por WhatsApp
+            </a>
+          )}
+          <Link href="/contacto" className="btn btn-secundario">
+            <Icono nombre="email" tamano={18} /> {email ? "Enviar un mensaje" : "Formulario de contacto"}
+          </Link>
+          {(instagram || tiktok) && (
+            <div className="flex flex-wrap gap-2">
+              {instagram && (
+                <a href={`https://www.instagram.com/${instagram}/`} target="_blank" rel="noopener noreferrer" className="btn btn-fantasma flex-1">
+                  <Icono nombre="instagram" tamano={18} /> Instagram
+                </a>
+              )}
+              {tiktok && (
+                <a href={`https://www.tiktok.com/@${tiktok}`} target="_blank" rel="noopener noreferrer" className="btn btn-fantasma flex-1">
+                  <Icono nombre="tiktok" tamano={18} /> TikTok
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
