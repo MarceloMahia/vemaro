@@ -18,8 +18,20 @@ export async function paginaNueva(navegador, opciones = {}) {
   const pagina = await ctx.newPage();
   pagina.errores = [];
   pagina.on("pageerror", (e) => pagina.errores.push(String(e)));
-  pagina.on("console", (m) => m.type() === "error" && pagina.errores.push(m.text()));
+  // Los errores de carga se registran con su URL (más útil que el «Failed to load resource» de la consola)
+  pagina.on("console", (m) => m.type() === "error" && !m.text().startsWith("Failed to load resource") && pagina.errores.push(m.text()));
+  pagina.on("response", (r) => r.status() >= 400 && pagina.errores.push(`HTTP ${r.status()} ${r.request().method()} ${r.url().replace(BASE, "")}`));
   return pagina;
+}
+
+/**
+ * Navega y espera a que la página esté lista. Espera la red en calma (hidratación) con un tope corto:
+ * Next precarga en segundo plano los enlaces visibles, y eso no debe hacer fallar la prueba.
+ */
+export async function ir(pagina, url) {
+  const respuesta = await pagina.goto(url, { waitUntil: "load" });
+  await pagina.waitForLoadState("networkidle", { timeout: 4000 }).catch(() => {});
+  return respuesta;
 }
 
 export async function ingresar(pagina, email, clave = CLAVE_DEMO) {

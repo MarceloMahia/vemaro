@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { after, before, test } from "node:test";
-import { BASE, abrirNavegador, crearPedidoDePrueba, ingresar, paginaNueva, sql } from "./utilidades.mjs";
+import { BASE, abrirNavegador, crearPedidoDePrueba, ingresar, ir, paginaNueva, sql } from "./utilidades.mjs";
 
 const FOTO = fileURLToPath(new URL("./foto-prueba.jpg", import.meta.url));
 let navegador;
@@ -12,7 +12,7 @@ after(async () => navegador?.close());
 test("el gestor crea un producto con foto, aparece en la tienda y el cambio de precio se refleja", async () => {
   const p = await paginaNueva(navegador);
   await ingresar(p, "gestor@vemaro.test");
-  await p.goto(`${BASE}/admin/productos/nuevo`, { waitUntil: "networkidle" });
+  await ir(p, `${BASE}/admin/productos/nuevo`);
   const nombre = `Vela E2E ${Date.now().toString().slice(-6)}`;
   await p.getByPlaceholder("Ej.: Vela de soja Flores Blancas").fill(nombre);
   await p.locator('input[type="file"]').setInputFiles(FOTO);
@@ -26,9 +26,9 @@ test("el gestor crea un producto con foto, aparece en la tienda y el cambio de p
   const slug = (await p.getByRole("link", { name: /Ver en la tienda/ }).getAttribute("href")).split("/producto/")[1];
 
   const visitante = await paginaNueva(navegador);
-  await visitante.goto(`${BASE}/categoria/velas`, { waitUntil: "networkidle" });
+  await ir(visitante, `${BASE}/categoria/velas`);
   assert.ok(await visitante.getByRole("link", { name: nombre }).count(), "aparece en la categoría padre");
-  await visitante.goto(`${BASE}/producto/${slug}`, { waitUntil: "networkidle" });
+  await ir(visitante, `${BASE}/producto/${slug}`);
   assert.match(await visitante.locator("main").textContent(), /\$\s?9\.900/);
   const img = visitante.locator('main img[alt="Vela de prueba"]').first();
   assert.ok(await img.evaluate((el) => el.complete && el.naturalWidth > 0), "la imagen subida se carga");
@@ -36,7 +36,7 @@ test("el gestor crea un producto con foto, aparece en la tienda y el cambio de p
   await p.locator('label:has-text("Precio") input[type=number]').first().fill("11200");
   await p.getByRole("button", { name: "Guardar cambios" }).click();
   await p.getByText("Cambios guardados. Ya se ven en la tienda.").waitFor({ timeout: 15000 });
-  await visitante.goto(`${BASE}/producto/${slug}`, { waitUntil: "networkidle" });
+  await ir(visitante, `${BASE}/producto/${slug}`);
   assert.match(await visitante.locator("main").textContent(), /\$\s?11\.200/);
   assert.equal(sql(`select v.stock from variantes v join productos p on p.id = v.producto_id where p.slug = '${slug}'`), "4");
   assert.deepEqual(p.errores, []);
@@ -53,7 +53,7 @@ test("los permisos se validan en el servidor", async () => {
   const gestor = await paginaNueva(navegador);
   await ingresar(gestor, "gestor@vemaro.test");
   for (const ruta of ["/admin/configuracion", "/admin/usuarios", "/admin/contenido", "/admin/cupones"]) {
-    await gestor.goto(`${BASE}${ruta}`, { waitUntil: "networkidle" });
+    await ir(gestor, `${BASE}${ruta}`);
     assert.equal(new URL(gestor.url()).search, "?sin_permiso=1", `${ruta} está vedada al gestor`);
   }
   assert.equal(await gestor.getByRole("link", { name: "Configuración" }).count(), 0, "ni aparece en su menú");
@@ -69,7 +69,7 @@ test("ciclo de un pedido: pago confirmado, preparación, envío, entrega y cance
   const id = crearPedidoDePrueba({ envio: true });
   assert.equal(sql(`select estado from pedidos where id = '${id}'`), "esperando_pago");
   const pasar = async (estado, nota) => {
-    await p.goto(`${BASE}/admin/pedidos/${id}`, { waitUntil: "networkidle" });
+    await ir(p, `${BASE}/admin/pedidos/${id}`);
     await p.getByRole("radio", { name: new RegExp(estado) }).check();
     if (nota) await p.locator("input[name=nota]").fill(nota);
     await p.getByRole("button", { name: new RegExp(`Pasar a «${estado}»`) }).click();
@@ -84,7 +84,7 @@ test("ciclo de un pedido: pago confirmado, preparación, envío, entrega y cance
   const stockAntes = Number(sql("select stock from variantes where sku = 'NAV-CANELA'"));
   const otro = crearPedidoDePrueba({ cantidad: 2 });
   assert.equal(Number(sql("select stock from variantes where sku = 'NAV-CANELA'")), stockAntes - 2, "el pedido descontó stock");
-  await p.goto(`${BASE}/admin/pedidos/${otro}`, { waitUntil: "networkidle" });
+  await ir(p, `${BASE}/admin/pedidos/${otro}`);
   await p.getByRole("radio", { name: /Cancelado/ }).check();
   await p.locator("input[name=nota]").fill("Prueba automática");
   await p.getByRole("button", { name: /Pasar a «Cancelado»/ }).click();
