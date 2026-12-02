@@ -31,7 +31,6 @@ export async function actualizarSesion(request: NextRequest) {
 
   const ruta = request.nextUrl.pathname;
   const esPrivada = PRIVADAS.some((p) => ruta === p || ruta.startsWith(`${p}/`));
-
   if (esPrivada && !user) {
     const url = request.nextUrl.clone();
     url.pathname = "/ingresar";

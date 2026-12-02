@@ -25,12 +25,14 @@ la protección de los formularios públicos, las dependencias y el proceso de ve
 | Seguridad | El newsletter no tenía trampa para bots | Campo invisible como en el contacto |
 | Seguridad | Dependencias | `npm audit`: 0 vulnerabilidades en producción |
 | Arquitectura | Las pruebas existían pero nadie las corría automáticamente | Integración continua en GitHub Actions con todas las suites (decisión D-19) |
+| Arquitectura | La primera corrida de la integración continua encontró dos problemas que en local no aparecían: el chequeo de tipos dependía de archivos generados por un build previo, y al salir de la cuenta las precargas de «Mis pedidos» y «Direcciones» terminaban en 404 (el proxy las redirigía a ingresar, que no tiene esos segmentos) | `typecheck` genera los tipos de rutas antes de chequear; el proxy ya no intercepta las precargas del router (traen solo el esqueleto estático, sin datos privados) y las navegaciones reales siguen redirigiendo. Prueba nueva que reproduce la precarga exacta |
+| Seguridad | Un cliente sin acceso al panel que llegara a `/admin` por una navegación interna podía quedar en un bucle de redirecciones | Va a su cuenta; con panel pero sin el permiso de una sección, al resumen |
 
 ## Verificación
 
 - Tipos y lint sin errores.
 - Pruebas unitarias: 25 de 25. Base de datos: 20 de 20 (1 omitida a propósito; incluye la nueva prueba
-  antispam). Punta a punta: 10 de 10, contra el build de producción.
+  antispam). Punta a punta: 11 de 11 (incluye la nueva de precargas sin sesión), contra el build de producción.
 - axe-core sin problemas en la ficha (con la barra fija visible) y en el carrito (con el aviso de envío gratis).
 - La barra de compra aparece aunque se baje de un tirón, agrega al carrito y no tapa el pie (la página
   reserva el espacio).
