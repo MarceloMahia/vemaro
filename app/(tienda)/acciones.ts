@@ -4,8 +4,9 @@ import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { asegurarTokenCarrito, leerTokenCarrito } from "@/lib/carrito-cookie";
 import { registrarError, traducirError } from "@/lib/errores";
+import { obtenerProducto } from "@/lib/repos/publico";
 import { clienteServidor } from "@/lib/supabase/servidor";
-import type { Carrito, EstadoAccion } from "@/lib/tipos";
+import type { Carrito, EstadoAccion, ProductoPublico } from "@/lib/tipos";
 import { erroresPorCampo, formAObjeto, uuid } from "@/lib/validaciones/comunes";
 import { esquemaCheckout, esquemaContacto, esquemaNewsletter } from "@/lib/validaciones/tienda";
 
@@ -59,6 +60,27 @@ export async function agregarAlCarrito(varianteId: string, cantidad: number, per
   if (error) return { ok: false, error: traducirError(error) };
   refresh();
   return { ok: true, carrito: data as Carrito };
+}
+
+export type ResultadoRapido =
+  | { tipo: "agregado"; carrito: Carrito; varianteId: string }
+  | { tipo: "opciones"; producto: ProductoPublico }
+  | { tipo: "error"; error: string };
+
+/**
+ * «Agregar» desde la tarjeta del catálogo. Si el producto tiene una sola opción y no exige personalización,
+ * lo agrega directo; si no, devuelve el producto para abrir la vista rápida y elegir. Todo en un solo viaje.
+ */
+export async function agregarRapido(slug: string): Promise<ResultadoRapido> {
+  if (typeof slug !== "string" || !/^[a-z0-9-]{1,160}$/.test(slug)) return { tipo: "error", error: "Producto inválido." };
+  const p = await obtenerProducto(slug);
+  if (!p) return { tipo: "error", error: "Este producto ya no está disponible." };
+  const comprables = p.variantes.filter((v) => v.disponibilidad !== "agotado");
+  if (!comprables.length) return { tipo: "error", error: "Sin stock por el momento." };
+  if (p.variantes.length > 1 || p.personalizacion_obligatoria) return { tipo: "opciones", producto: p };
+  const r = await agregarAlCarrito(comprables[0].id, 1, "");
+  if (!r.ok || !r.carrito) return { tipo: "error", error: r.error ?? "No pudimos agregarlo." };
+  return { tipo: "agregado", carrito: r.carrito, varianteId: comprables[0].id };
 }
 
 export async function cambiarCantidad(itemId: string, cantidad: number): Promise<ResultadoCarrito> {

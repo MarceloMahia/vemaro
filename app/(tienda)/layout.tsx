@@ -1,5 +1,6 @@
 import { Brillo } from "@/components/tienda/Adornos";
 import { BotonWhatsapp } from "@/components/tienda/BotonWhatsapp";
+import { MiniCarrito } from "@/components/tienda/carrito/MiniCarrito";
 import { Encabezado } from "@/components/tienda/Encabezado";
 import { Pie } from "@/components/tienda/Pie";
 import { obtenerBloques } from "@/lib/repos/publico";
@@ -18,6 +19,7 @@ export default function LayoutTienda({ children }: { children: React.ReactNode }
       <main id="contenido">{children}</main>
       <Pie />
       <BotonWhatsapp />
+      <MiniCarrito />
     </>
   );
 }

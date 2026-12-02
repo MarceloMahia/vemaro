@@ -27,8 +27,11 @@ test("compra completa como invitado: ficha → carrito → cupón → checkout �
   await ir(p, `${BASE}/producto/vela-de-soja-flores-blancas`);
   await p.getByRole("button", { name: "Lavanda" }).click();
   await p.getByRole("button", { name: /Agregar al carrito/ }).click();
-  await p.getByText("¡Listo! Lo agregamos a tu carrito.").waitFor();
-  await ir(p, `${BASE}/carrito`);
+  // Se abre el mini carrito lateral con lo agregado; desde ahí se va al carrito
+  const lateral = p.getByRole("dialog", { name: /Tu carrito/ });
+  await lateral.getByText(/Agregaste Vela de soja Flores Blancas/).waitFor();
+  await lateral.getByRole("link", { name: "Ver carrito" }).click();
+  await p.waitForURL("**/carrito");
   await p.getByRole("button", { name: "Sumar uno" }).click();
   await p.waitForFunction(() => document.body.innerText.includes("$ 25.000") || document.body.innerText.includes("$ 25.000"));
   await p.getByLabel("¿Tenés un cupón?").fill("NOEXISTE");
@@ -79,6 +82,54 @@ for (const [ancho, alto] of [[375, 740], [768, 1024], [1280, 900]]) {
     assert.deepEqual(p.errores, []);
   });
 }
+
+test("catálogo: agregar rápido abre el mini carrito y la vista rápida deja elegir opciones", async () => {
+  const p = await paginaNueva(navegador);
+  await ir(p, `${BASE}/productos`);
+  // Una sola opción: se agrega directo desde la tarjeta
+  await p.getByRole("button", { name: "Agregar Kit Margarita: vela flor y bandeja de yeso al carrito" }).click();
+  const lateral = p.getByRole("dialog", { name: /Tu carrito/ });
+  await lateral.getByText(/Agregaste Kit Margarita/).waitFor();
+  await lateral.getByRole("button", { name: "Seguir comprando" }).click();
+  await lateral.waitFor({ state: "hidden" });
+  // Con variantes: abre la vista rápida, se agrega desde ahí y aparece el mini carrito
+  await p.getByRole("button", { name: "Elegir opciones de Vela escultura Conejito" }).click();
+  const vista = p.getByRole("dialog", { name: "Vela escultura Conejito" });
+  await vista.getByRole("button", { name: /Agregar al carrito/ }).click();
+  await lateral.getByText(/Agregaste Vela escultura Conejito/).waitFor();
+  assert.equal(await vista.count(), 0, "la vista rápida se cierra al agregar");
+  assert.deepEqual(p.errores, []);
+  await p.context().close();
+});
+
+test("buscador: sugerencias mientras se escribe y navegación con el teclado", async () => {
+  const p = await paginaNueva(navegador);
+  await ir(p, `${BASE}/`);
+  await p.getByRole("button", { name: "Buscar productos" }).click();
+  const caja = p.getByRole("combobox", { name: "Buscar productos" });
+  await caja.fill("flores");
+  await p.getByRole("option", { name: /Vela de soja Flores Blancas/ }).waitFor();
+  await p.getByRole("option", { name: /Ver (el resultado|los \d+ resultados) de «flores»/ }).waitFor();
+  // Flecha abajo elige la primera sugerencia y Enter la abre
+  await caja.press("ArrowDown");
+  assert.ok(await caja.getAttribute("aria-activedescendant"), "la flecha marca una sugerencia");
+  await caja.press("Enter");
+  await p.waitForURL((u) => /^\/(producto|categoria)\//.test(u.pathname));
+  assert.deepEqual(p.errores, []);
+  await p.context().close();
+});
+
+test("de la portada a la ficha con transición, sin errores (nombres de transición únicos)", async () => {
+  const p = await paginaNueva(navegador);
+  await ir(p, `${BASE}/`);
+  const tarjeta = p.locator("#titulo-destacados").locator("xpath=ancestor::section").locator("article h3 a").first();
+  const nombre = (await tarjeta.innerText()).trim();
+  await tarjeta.click();
+  await p.waitForURL("**/producto/**");
+  await p.getByRole("heading", { level: 1, name: nombre }).waitFor();
+  assert.deepEqual(p.errores, []);
+  await p.context().close();
+});
 
 test("zonas privadas sin sesión: la precarga del router no da error y la navegación termina en ingresar", async () => {
   // Precarga parcial como la hace el router de Next (pide el segmento de la página) hacia una zona privada,

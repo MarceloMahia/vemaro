@@ -1,13 +1,26 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, ViewTransition } from "react";
 import { Foto } from "@/components/ui/Foto";
 import { Icono } from "@/components/ui/Icono";
 import type { Imagen } from "@/lib/tipos";
 
 /** Galería de la ficha: imagen principal ampliable (con teclado y gestos), miniaturas y foto de la variante elegida. */
-export function Galeria({ imagenes, nombre, indice, alCambiar }: { imagenes: Imagen[]; nombre: string; indice: number; alCambiar: (i: number) => void }) {
+export function Galeria({
+  imagenes,
+  nombre,
+  indice,
+  alCambiar,
+  transicion,
+}: {
+  imagenes: Imagen[];
+  nombre: string;
+  indice: number;
+  alCambiar: (i: number) => void;
+  /** Nombre de transición compartido con la foto de la tarjeta (la foto «viaja» del catálogo a la ficha). */
+  transicion?: string;
+}) {
   const [ampliada, setAmpliada] = useState(false);
   const dialogo = useRef<HTMLDialogElement>(null);
   const toque = useRef<number | null>(null);
@@ -35,7 +48,15 @@ export function Galeria({ imagenes, nombre, indice, alCambiar }: { imagenes: Ima
           toque.current = null;
         }}
       >
-        <Foto src={actual?.url} alt={actual?.alt ?? nombre} sizes="(min-width: 1024px) 45vw, 100vw" prioridad />
+        {transicion ? (
+          <ViewTransition name={transicion}>
+            <div className="absolute inset-0">
+              <Foto src={actual?.url} alt={actual?.alt ?? nombre} sizes="(min-width: 1024px) 45vw, 100vw" prioridad />
+            </div>
+          </ViewTransition>
+        ) : (
+          <Foto src={actual?.url} alt={actual?.alt ?? nombre} sizes="(min-width: 1024px) 45vw, 100vw" prioridad />
+        )}
         {actual && (
           <button
             type="button"

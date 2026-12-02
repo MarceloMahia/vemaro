@@ -44,6 +44,19 @@ export default async function Inicio() {
     }),
   );
   const wa = enlaceWhatsapp(config.whatsapp, "¡Hola! Quiero hacer un pedido personalizado.");
+  // La foto «viaja» de la tarjeta a la ficha con un nombre de transición; si el mismo producto aparece en
+  // varias secciones, solo la primera tarjeta lo lleva (un nombre repetido anula la animación).
+  const conNombre = new Set<string>();
+  const marcar = (items: Tarjeta[]) =>
+    items.map((p) => {
+      const transicion = !conNombre.has(p.slug);
+      conNombre.add(p.slug);
+      return { p, transicion };
+    });
+  const listaDestacados = marcar(destacados.items);
+  const listaOfertas = marcar(ofertas.items);
+  const listaNovedades = marcar(novedades.items.slice(0, 4));
+  const listaMasVendidos = marcar(masVendidos.items.filter((p) => p.ventas > 0));
   const fotosPortada = destacados.items.flatMap((p) => p.imagenes.slice(0, 1)).slice(0, 3);
 
   return (
@@ -85,7 +98,7 @@ export default async function Inicio() {
       )}
 
       {destacados.items.length > 0 && (
-        <SeccionProductos id="destacados" etiqueta="Selección del taller" titulo="Destacados" productos={destacados.items} enlace={{ href: "/productos?orden=destacados", texto: "Ver todos" }} />
+        <SeccionProductos id="destacados" etiqueta="Selección del taller" titulo="Destacados" productos={listaDestacados} enlace={{ href: "/productos?orden=destacados", texto: "Ver todos" }} />
       )}
 
       {ofertas.items.length > 0 && (
@@ -94,7 +107,7 @@ export default async function Inicio() {
             <div className="contenedor">
               <EncabezadoSeccion id="titulo-ofertas" etiqueta="Por tiempo limitado" titulo="Ofertas y promociones" enlace={{ href: "/productos?solo_ofertas=1", texto: "Ver todas las ofertas" }} />
               <GrillaProductos>
-                {ofertas.items.map((p) => <TarjetaProducto key={p.id} p={p} />)}
+                {listaOfertas.map(({ p, transicion }) => <TarjetaProducto key={p.id} p={p} transicion={transicion} />)}
               </GrillaProductos>
             </div>
           </div>
@@ -104,11 +117,11 @@ export default async function Inicio() {
       {bloques.personalizados && <Personalizados bloque={bloques.personalizados} whatsapp={wa} />}
 
       {novedades.items.length > 0 && (
-        <SeccionProductos id="novedades" etiqueta="Recién salidas del taller" titulo="Novedades" productos={novedades.items.slice(0, 4)} enlace={{ href: "/productos?orden=recientes", texto: "Ver novedades" }} />
+        <SeccionProductos id="novedades" etiqueta="Recién salidas del taller" titulo="Novedades" productos={listaNovedades} enlace={{ href: "/productos?orden=recientes", texto: "Ver novedades" }} />
       )}
 
       {masVendidos.items.some((p) => p.ventas > 0) && (
-        <SeccionProductos id="mas-vendidos" etiqueta="Los que más se llevan" titulo="Más vendidos" productos={masVendidos.items.filter((p) => p.ventas > 0)} enlace={{ href: "/productos?orden=mas_vendidos", texto: "Ver ranking" }} />
+        <SeccionProductos id="mas-vendidos" etiqueta="Los que más se llevan" titulo="Más vendidos" productos={listaMasVendidos} enlace={{ href: "/productos?orden=mas_vendidos", texto: "Ver ranking" }} />
       )}
 
       {bloques.nosotros_resumen && <Nosotros bloque={bloques.nosotros_resumen} />}
@@ -300,14 +313,14 @@ function SeccionProductos({
   id: string;
   etiqueta: string;
   titulo: string;
-  productos: Tarjeta[];
+  productos: { p: Tarjeta; transicion: boolean }[];
   enlace: { href: string; texto: string };
 }) {
   return (
     <section className="revelar contenedor mt-20 sm:mt-28" aria-labelledby={`titulo-${id}`}>
       <EncabezadoSeccion id={`titulo-${id}`} etiqueta={etiqueta} titulo={titulo} enlace={enlace} />
       <GrillaProductos>
-        {productos.map((p) => <TarjetaProducto key={p.id} p={p} />)}
+        {productos.map(({ p, transicion }) => <TarjetaProducto key={p.id} p={p} transicion={transicion} />)}
       </GrillaProductos>
     </section>
   );

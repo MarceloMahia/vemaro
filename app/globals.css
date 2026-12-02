@@ -368,5 +368,29 @@
   body:has([data-barra-compra]) { padding-bottom: 5rem; }
 }
 
+/* Hojas (mini carrito, vista rápida): suben desde abajo en celulares y entran por la derecha en escritorio */
+@keyframes subir-hoja { from { transform: translateY(100%); } }
+@keyframes entrar-derecha { from { transform: translateX(100%); } }
+@keyframes fundido { from { opacity: 0; } }
+.hoja[open] { animation: subir-hoja 0.34s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.hoja[open]::backdrop { animation: fundido 0.3s ease; }
+@media (min-width: 1024px) {
+  .hoja[open] { animation-name: entrar-derecha; }
+  .hoja-centrada[open] { animation-name: aparecer; }
+}
+/* Con una hoja abierta, la página de atrás no se desplaza */
+html:has(dialog.hoja[open]) { overflow: hidden; }
+
+/* Transiciones entre páginas (View Transitions de React): la foto de la tarjeta viaja a la ficha y el resto
+   se funde. Cortas para no demorar la navegación; sin animación si el sistema pide reducir movimiento. */
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.22s; }
+::view-transition-group(*) { animation-duration: 0.38s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
 /* Barras de desplazamiento finas en el color de la marca */
 html { scrollbar-color: color-mix(in oklab, var(--salvia) 45%, transparent) transparent; }
