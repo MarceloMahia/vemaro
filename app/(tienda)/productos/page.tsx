@@ -4,12 +4,20 @@ import { Catalogo, EsqueletoCatalogo } from "@/components/tienda/catalogo/Catalo
 import { Migas } from "@/components/tienda/Migas";
 import { leerParametros, type BusquedaUrl } from "@/lib/catalogo-params";
 
-export const metadata: Metadata = {
-  title: "Tienda: velas artesanales y artesanías de yeso",
-  description:
-    "Comprá velas artesanales de soja, velas aromáticas y decorativas, artesanías de yeso, kits de regalo y souvenirs hechos a mano. Filtrá por aroma, color, tamaño y precio.",
-  alternates: { canonical: "/productos" },
-};
+const DESCRIPCION =
+  "Regalos, souvenirs y deco para el hogar hechos a mano: velas aromáticas de soja, piezas de yeso, kits de regalo y productos personalizados. Filtrá por aroma, color, tamaño y precio.";
+
+export async function generateMetadata(props: PageProps<"/productos">): Promise<Metadata> {
+  const { q } = await props.searchParams;
+  const busqueda = typeof q === "string" ? q.trim().slice(0, 60) : "";
+  return {
+    title: busqueda ? `Resultados para «${busqueda}»` : "Tienda: regalos, souvenirs, deco y velas aromáticas",
+    description: DESCRIPCION,
+    // Filtros, orden y páginas apuntan a la tienda completa; los resultados de búsqueda no se indexan
+    alternates: { canonical: "/productos" },
+    ...(busqueda ? { robots: { index: false, follow: true } } : {}),
+  };
+}
 
 export default function PaginaProductos(props: PageProps<"/productos">) {
   return (

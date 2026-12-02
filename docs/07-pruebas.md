@@ -4,10 +4,17 @@
 |---|---|---|
 | Tipos y estilo | `npm run typecheck` · `npm run lint` | TypeScript estricto, reglas de Next y del React Compiler |
 | Unitarias | `npm test` | Formatos, parámetros del catálogo, DTO (producto, checkout, registro), registro del CRUD, Markdown seguro (sin HTML ni `javascript:`), JSON-LD escapado, redirecciones seguras |
-| Base de datos | `npm run test:db` | RLS por rol (visitante, cliente, gestor, admin), stock solo por kardex, precios y promociones, sobreventa, modo mixto, cancelación con devolución, transiciones inválidas, cupones, envío gratis, auditoría, protección de administradores. Corre en el Postgres real de Supabase local y revierte cada prueba |
+| Base de datos | `npm run test:db` | RLS por rol (visitante, cliente, gestor, admin), stock solo por kardex, precios y promociones, sobreventa, modo mixto, cancelación con devolución, transiciones inválidas, cupones, envío gratis, auditoría, protección de administradores, topes antispam del contacto. Corre en el Postgres real de Supabase local y revierte cada prueba |
 | Punta a punta | `npm run test:e2e` (con `npm run dev` o `npm start` corriendo) | Navegador real contra la app y Supabase local |
 
 Las pruebas de punta a punta usan el Chromium de Playwright; para usar otro: `PW_CHROMIUM=/ruta/a/chrome`.
+
+## Integración continua (GitHub Actions)
+
+`.github/workflows/ci.yml` corre en cada PR y en cada cambio de `main`: tipos, lint, unitarias, Supabase local
+con migraciones y datos de demo, pruebas de base de datos, build de producción y punta a punta en Chromium.
+También informa (sin frenar) si alguna dependencia de producción tiene vulnerabilidades conocidas. Un PR con
+la verificación en rojo no debería mergearse.
 
 ## Verificaciones pedidas → prueba que las cubre
 

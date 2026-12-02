@@ -246,6 +246,18 @@ describe.runIf(disponible)("reglas de negocio", () => {
     const id = (await sinRol("select v.producto_id from public.pedido_items pi join public.variantes v on v.id = pi.variante_id limit 1"))[0].producto_id;
     await expect(como(ID.admin, "select public.eliminar_producto($1)", [id])).rejects.toThrow(/archivalo/);
   });
+
+  it("el formulario de contacto tiene tope por email y tope general (antispam)", async () => {
+    const mensaje = (email: string) => JSON.stringify({ nombre: "Prueba", email, mensaje: "Hola, una consulta." });
+    // Un visitante puede escribir, pero no más de 5 veces por hora con el mismo email
+    for (let i = 0; i < 5; i++) await como(null, "select public.enviar_mensaje_contacto($1::jsonb)", [mensaje("repite@ejemplo.com")]);
+    await expect(como(null, "select public.enviar_mensaje_contacto($1::jsonb)", [mensaje("repite@ejemplo.com")])).rejects.toThrow(/varios mensajes/);
+    // Un bot que cambia de email choca con el tope general de 30 cada 10 minutos
+    await sinRol(
+      "insert into public.mensajes_contacto (nombre, email, mensaje) select 'Bot', 'bot' || g || '@ejemplo.com', 'spam spam' from generate_series(1, 30) g",
+    );
+    await expect(como(null, "select public.enviar_mensaje_contacto($1::jsonb)", [mensaje("nuevo@ejemplo.com")])).rejects.toThrow(/muchos mensajes/);
+  });
 });
 
 describe.runIf(!disponible)("base de datos local", () => {

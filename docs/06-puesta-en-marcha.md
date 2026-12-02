@@ -44,7 +44,7 @@ Los productos, precios, testimonios y pedidos de demo **solo existen en local** 
 ## Actualizaciones de la base
 
 Cada archivo nuevo en `supabase/migrations/` se aplica una sola vez, en orden: con `npx supabase db push` o
-pegándolo en Supabase → SQL Editor. Las migraciones de datos (como `20261202000100_marca_oliva.sql`) no pisan
+pegándolo en Supabase → SQL Editor (por ejemplo, `20261202000100_marca_oliva.sql` y `20261202000200_antispam.sql`). Las migraciones de datos no pisan
 lo que ya se haya editado desde el panel.
 
 ## Mantenimiento

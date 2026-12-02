@@ -25,7 +25,9 @@ export async function generateMetadata(props: PageProps<"/categoria/[slug]">): P
     alternates: { canonical: `/categoria/${c.slug}` },
     // Una categoría todavía sin productos no se indexa (contenido vacío); vuelve a indexarse sola al cargar productos
     ...(c.cantidad > 0 ? {} : { robots: { index: false, follow: true } }),
-    openGraph: { title: c.seo_titulo ?? c.nombre, description: descripcion, ...(c.imagen_url ? { images: [c.imagen_url] } : {}) },
+    // Imagen para compartir: la de la categoría o, si no tiene, la de la marca (antes quedaba sin imagen)
+    openGraph: { title: c.seo_titulo ?? c.nombre, description: descripcion, url: `/categoria/${c.slug}`, images: [c.imagen_url ?? "/opengraph-image"] },
+    twitter: { card: "summary_large_image", title: c.seo_titulo ?? c.nombre, description: descripcion, images: [c.imagen_url ?? "/opengraph-image"] },
   };
 }
 

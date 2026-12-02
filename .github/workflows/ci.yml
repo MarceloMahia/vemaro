@@ -1,0 +1,77 @@
+# Integración continua: cada PR (y cada cambio en main) pasa por las mismas verificaciones que se corren a mano.
+# Supabase local corre en Docker con las migraciones y los datos de demostración (supabase/seed.sql).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    name: Tipos, lint y pruebas
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Dependencias
+        run: npm ci
+
+      - name: Tipos
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Pruebas unitarias
+        run: npm test
+
+      - name: Dependencias con vulnerabilidades conocidas (informativo)
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true
+
+      - name: Supabase local (migraciones y datos de demostración)
+        run: npm run db:start
+
+      - name: Variables de la app
+        run: |
+          eval "$(npx supabase status -o env)"
+          {
+            echo "NEXT_PUBLIC_SITE_URL=http://localhost:3000"
+            echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL"
+            echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$ANON_KEY"
+          } >> "$GITHUB_ENV"
+
+      - name: Pruebas de base de datos (RLS y reglas de negocio)
+        run: npm run test:db
+
+      - name: Build de producción
+        run: npm run build
+
+      - name: Navegador para las pruebas
+        run: npx playwright install --with-deps chromium
+
+      - name: Pruebas de punta a punta
+        run: |
+          npm start > servidor.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3000/ && break; sleep 1; done
+          npm run test:e2e
+
+      - name: Registro del servidor
+        if: failure()
+        run: tail -n 200 servidor.log || true

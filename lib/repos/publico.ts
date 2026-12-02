@@ -121,17 +121,22 @@ export async function obtenerProducto(slug: string): Promise<ProductoPublico | n
   return (data as ProductoPublico | null) ?? null;
 }
 
-export async function productosParaSitemap(): Promise<{ slug: string; actualizado: string }[]> {
+export async function productosParaSitemap(): Promise<{ slug: string; actualizado: string; imagenes: string[] }[]> {
   "use cache";
   cacheTag(ETIQUETAS.catalogo);
   cacheLife("tienda");
   const { data } = await clientePublico()
     .from("productos")
-    .select("slug, actualizado")
+    .select("slug, actualizado, producto_imagenes(url, orden)")
     .eq("estado", "publicado")
     .order("actualizado", { ascending: false })
     .limit(5000);
-  return data ?? [];
+  // Hasta 5 fotos por producto, en el orden de la galería (Google Imágenes las usa para indexarlas)
+  return (data ?? []).map((p) => ({
+    slug: p.slug,
+    actualizado: p.actualizado,
+    imagenes: [...(p.producto_imagenes ?? [])].sort((x, y) => x.orden - y.orden).slice(0, 5).map((i) => i.url),
+  }));
 }
 
 export async function obtenerBloques(): Promise<Record<string, Bloque>> {

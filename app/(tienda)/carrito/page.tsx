@@ -8,7 +8,7 @@ import { TarjetaProducto } from "@/components/tienda/TarjetaProducto";
 import { Icono } from "@/components/ui/Icono";
 import { moneda } from "@/lib/formato";
 import { obtenerCarrito } from "@/lib/repos/carrito";
-import { buscarCatalogo } from "@/lib/repos/publico";
+import { buscarCatalogo, obtenerMetodos } from "@/lib/repos/publico";
 
 export const metadata: Metadata = { title: "Carrito", robots: { index: false } };
 
@@ -46,6 +46,12 @@ async function ContenidoCarrito() {
     );
   }
 
+  // Envío gratis: el umbral más bajo entre las formas de envío activas que lo ofrecen
+  const { entrega } = await obtenerMetodos();
+  const umbrales = entrega.filter((e) => e.tipo === "envio" && e.gratis_desde !== null).map((e) => Number(e.gratis_desde));
+  const umbral = umbrales.length ? Math.min(...umbrales) : null;
+  const base = carrito.subtotal - carrito.descuento;
+
   const conProblemas = carrito.items.some((i) => i.problema);
   const bajoMinimo = carrito.pedido_minimo > 0 && carrito.subtotal < carrito.pedido_minimo;
 
@@ -61,6 +67,7 @@ async function ContenidoCarrito() {
       <aside className="lg:sticky lg:top-28 lg:self-start" aria-labelledby="titulo-resumen">
         <div className="tarjeta space-y-5 p-6">
           <h2 id="titulo-resumen" className="font-display text-2xl">Resumen</h2>
+          {umbral !== null && <EnvioGratis falta={Math.max(0, umbral - base)} avance={Math.min(100, Math.round((base / umbral) * 100))} />}
           <FormCupon cupon={carrito.cupon} />
           <dl className="space-y-2 border-t border-linea pt-4 text-sm">
             <div className="flex justify-between"><dt className="text-tinta-suave">Subtotal ({carrito.cantidad} {carrito.cantidad === 1 ? "producto" : "productos"})</dt><dd className="tabular-nums">{moneda(carrito.subtotal)}</dd></div>
@@ -81,6 +88,32 @@ async function ContenidoCarrito() {
           </p>
         </div>
       </aside>
+    </div>
+  );
+}
+
+/** Aviso de envío gratis con barra de avance (motiva a completar el pedido). */
+function EnvioGratis({ falta, avance }: { falta: number; avance: number }) {
+  return (
+    <div className="rounded-xl bg-salvia-suave px-4 py-3 text-sm">
+      <p className="flex items-center gap-2">
+        <Icono nombre="truck" tamano={18} className="shrink-0 text-salvia" />
+        {falta > 0 ? (
+          <span>Te faltan <strong className="tabular-nums">{moneda(falta)}</strong> para el envío gratis.</span>
+        ) : (
+          <span className="font-medium">¡Tu pedido tiene envío gratis!</span>
+        )}
+      </p>
+      <div
+        className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-superficie"
+        role="progressbar"
+        aria-label="Avance hacia el envío gratis"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={avance}
+      >
+        <div className="h-full rounded-full bg-salvia transition-[width] duration-500" style={{ width: `${avance}%` }} />
+      </div>
     </div>
   );
 }

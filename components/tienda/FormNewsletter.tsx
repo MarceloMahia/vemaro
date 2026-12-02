@@ -16,7 +16,12 @@ export function FormNewsletter({ id = "newsletter", invertido = false }: { id?: 
     );
   }
   return (
-    <Formulario accion={accion} className="flex flex-col gap-2 sm:flex-row" noValidate>
+    <Formulario accion={accion} className="relative flex flex-col gap-2 sm:flex-row" noValidate>
+      {/* Trampa para bots: campo invisible que una persona nunca completa */}
+      <div aria-hidden="true" className="absolute -left-[9999px]">
+        <label htmlFor={`${id}-sitio`}>Sitio web</label>
+        <input id={`${id}-sitio`} name="sitio_web" tabIndex={-1} autoComplete="off" />
+      </div>
       <label htmlFor={`${id}-email`} className="sr-only">Tu email</label>
       <input
         id={`${id}-email`}
