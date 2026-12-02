@@ -64,7 +64,7 @@ async function Categoria({ params, searchParams }: { params: Promise<{ slug: str
                   aria-current={c.slug === slug ? "page" : undefined}
                   className={`inline-flex rounded-full border px-4 py-2 text-sm transition ${c.slug === slug ? "border-tinta bg-tinta text-fondo" : "border-linea bg-superficie hover:border-tinta/40"}`}
                 >
-                  {c.nombre} <span className="ml-1.5 opacity-60">{c.cantidad}</span>
+                  {c.nombre} <span className={`ml-1.5 ${c.slug === slug ? "opacity-80" : "text-tinta-suave"}`}>{c.cantidad}</span>
                 </Link>
               </li>
             ))}

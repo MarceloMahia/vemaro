@@ -62,6 +62,8 @@ export default async function Inicio() {
   return (
     <>
       <JsonLd datos={[ldNegocio(config), ldSitio(config)]} />
+      {/* Activa el encastre suave al desplazarse (solo en la portada; ver .encastre en globals.css) */}
+      <span data-encastre hidden />
 
       {banners.length > 0 ? (
         <Banners banners={banners} />
@@ -74,7 +76,7 @@ export default async function Inicio() {
       {bloques.beneficios && <Beneficios bloque={bloques.beneficios} />}
 
       {raices.length > 0 && (
-        <section className="revelar contenedor mt-20 sm:mt-28" aria-labelledby="titulo-categorias">
+        <section className="revelar encastre contenedor mt-20 sm:mt-28" aria-labelledby="titulo-categorias">
           <EncabezadoSeccion id="titulo-categorias" etiqueta="Explorá" titulo="Categorías" enlace={{ href: "/productos", texto: "Ver toda la tienda" }} />
           <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
             {raices.slice(0, 4).map((c, i) => (
@@ -102,7 +104,7 @@ export default async function Inicio() {
       )}
 
       {ofertas.items.length > 0 && (
-        <section className="revelar mt-20 sm:mt-28" aria-labelledby="titulo-ofertas">
+        <section className="revelar encastre mt-20 sm:mt-28" aria-labelledby="titulo-ofertas">
           <div className="bg-arcilla-suave/70 py-14 sm:py-20">
             <div className="contenedor">
               <EncabezadoSeccion id="titulo-ofertas" etiqueta="Por tiempo limitado" titulo="Ofertas y promociones" enlace={{ href: "/productos?solo_ofertas=1", texto: "Ver todas las ofertas" }} />
@@ -127,7 +129,7 @@ export default async function Inicio() {
       {bloques.nosotros_resumen && <Nosotros bloque={bloques.nosotros_resumen} />}
 
       {galeria.length > 0 && (
-        <section className="revelar contenedor mt-20 sm:mt-28" aria-labelledby="titulo-galeria">
+        <section className="revelar encastre contenedor mt-20 sm:mt-28" aria-labelledby="titulo-galeria">
           <EncabezadoSeccion id="titulo-galeria" etiqueta="Galería" titulo={bloques.galeria?.titulo ?? "Trabajos realizados"} bajada={bloques.galeria?.subtitulo} />
           <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
             {galeria.slice(0, 6).map((g, i) => (
@@ -148,7 +150,7 @@ export default async function Inicio() {
       )}
 
       {testimonios.length > 0 && (
-        <section className="revelar mt-20 sm:mt-28" aria-labelledby="titulo-testimonios">
+        <section className="revelar encastre mt-20 sm:mt-28" aria-labelledby="titulo-testimonios">
           <div className="contenedor">
             <EncabezadoSeccion id="titulo-testimonios" etiqueta="Testimonios" titulo={bloques.testimonios?.titulo ?? "Lo que dicen de nosotros"} />
             {/* En celulares se desplaza de costado: tabIndex permite hacerlo con el teclado */}
@@ -195,7 +197,8 @@ function Portada({ bloque, fotos, nombre }: { bloque?: Bloque; fotos: string[]; 
         <div className="absolute -top-40 -left-32 h-[30rem] w-[30rem] rounded-full bg-salvia-suave opacity-80 blur-3xl" />
         <div className="absolute -right-24 -bottom-40 h-[26rem] w-[26rem] rounded-full bg-arcilla-suave opacity-70 blur-3xl" />
       </div>
-      <div className="contenedor grid items-center gap-10 py-10 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-24">
+      {/* En escritorio ocupa exactamente la primera pantalla (debajo del aviso y el encabezado) */}
+      <div className="contenedor grid items-center gap-10 py-10 sm:py-16 lg:min-h-[calc(100svh-7.25rem)] lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-10">
         <div className="aparecer order-2 lg:order-1">
           <p className="etiqueta mb-5 flex items-center gap-3">
             <Ramita className="h-5 w-14 text-salvia" />
@@ -217,7 +220,7 @@ function Portada({ bloque, fotos, nombre }: { bloque?: Bloque; fotos: string[]; 
             )}
           </div>
         </div>
-        <div className="relative order-1 mx-auto w-full max-w-md lg:order-2 lg:max-w-none">
+        <div className="relative order-1 mx-auto w-full max-w-md lg:order-2 lg:mr-0 lg:ml-auto lg:max-w-[calc((100svh-12.5rem)*1.02)]">
           <div className="arco relative ml-auto aspect-[4/5] w-[78%] bg-gradient-to-b from-salvia-suave to-superficie-2 shadow-fuerte">
             {principal ? (
               <Foto src={principal} alt={bloque?.titulo ?? nombre} sizes="(min-width: 1024px) 38vw, 70vw" prioridad />
@@ -317,7 +320,7 @@ function SeccionProductos({
   enlace: { href: string; texto: string };
 }) {
   return (
-    <section className="revelar contenedor mt-20 sm:mt-28" aria-labelledby={`titulo-${id}`}>
+    <section className="revelar encastre contenedor mt-20 sm:mt-28" aria-labelledby={`titulo-${id}`}>
       <EncabezadoSeccion id={`titulo-${id}`} etiqueta={etiqueta} titulo={titulo} enlace={enlace} />
       <GrillaProductos>
         {productos.map(({ p, transicion }) => <TarjetaProducto key={p.id} p={p} transicion={transicion} />)}
@@ -329,7 +332,7 @@ function SeccionProductos({
 function Personalizados({ bloque, whatsapp }: { bloque: Bloque; whatsapp: string | null }) {
   const pasos = ((bloque.datos as { pasos?: string[] }).pasos ?? []).slice(0, 4);
   return (
-    <section id="personalizados" className="revelar contenedor mt-20 scroll-mt-28 sm:mt-28" aria-labelledby="titulo-personalizados">
+    <section id="personalizados" className="revelar encastre contenedor mt-20 scroll-mt-28 sm:mt-28" aria-labelledby="titulo-personalizados">
       <div className="relative grid overflow-hidden rounded-[2rem] bg-banda text-sobre-banda lg:grid-cols-2">
         <Ramita className="pointer-events-none absolute -top-3 -right-10 w-64 rotate-[10deg] opacity-20" />
         <div className="relative min-h-72 bg-salvia-suave lg:min-h-full">
@@ -368,7 +371,7 @@ function Personalizados({ bloque, whatsapp }: { bloque: Bloque; whatsapp: string
 
 function Nosotros({ bloque }: { bloque: Bloque }) {
   return (
-    <section className="revelar contenedor mt-20 grid items-center gap-10 sm:mt-28 md:grid-cols-2 lg:gap-20" aria-labelledby="titulo-nosotros">
+    <section className="revelar encastre contenedor mt-20 grid items-center gap-10 sm:mt-28 md:grid-cols-2 lg:gap-20" aria-labelledby="titulo-nosotros">
       <div className="relative mx-auto w-full max-w-sm">
         <div className="arco relative aspect-[4/5] bg-gradient-to-b from-salvia-suave to-superficie-2 shadow-suave">
           {bloque.imagen_url ? (
@@ -406,7 +409,7 @@ function Contacto({
 }) {
   if (!whatsapp && !email && !instagram && !tiktok) return null;
   return (
-    <section className="revelar contenedor mt-20 sm:mt-28" aria-labelledby="titulo-contacto">
+    <section className="revelar encastre contenedor mt-20 sm:mt-28" aria-labelledby="titulo-contacto">
       <div className="tarjeta relative grid gap-8 overflow-hidden p-8 sm:p-12 md:grid-cols-[1.3fr_1fr] md:items-center">
         <Ramita className="pointer-events-none absolute -bottom-3 -left-6 w-48 rotate-[-6deg] text-salvia opacity-20" />
         <div className="relative">

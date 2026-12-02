@@ -392,5 +392,13 @@ html:has(dialog.hoja[open]) { overflow: hidden; }
   ::view-transition-new(*) { animation: none !important; }
 }
 
+/* Encastre suave al desplazarse por la portada: al soltar el scroll cerca del comienzo de una sección, la página
+   se acomoda para mostrarla entera (debajo del encabezado, por scroll-padding-top). «proximity» no traba el
+   desplazamiento: solo actúa si se suelta cerca de un borde. Desde tablet y sin «reducir movimiento». */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  html:has([data-encastre]) { scroll-snap-type: y proximity; }
+}
+.encastre { scroll-snap-align: start; }
+
 /* Barras de desplazamiento finas en el color de la marca */
 html { scrollbar-color: color-mix(in oklab, var(--salvia) 45%, transparent) transparent; }

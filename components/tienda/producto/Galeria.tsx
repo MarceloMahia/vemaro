@@ -37,9 +37,10 @@ export function Galeria({
   const mover = (delta: number) => total > 1 && alCambiar((indice + delta + total) % total);
 
   return (
+    // En escritorio la foto principal nunca pasa el alto de la pantalla (en notebooks entraba cortada)
     <div className="flex flex-col gap-3 md:flex-row-reverse md:gap-4">
       <div
-        className="relative aspect-[4/5] flex-1 overflow-hidden rounded-[var(--radius-pieza)] bg-superficie-2"
+        className="relative aspect-[4/5] flex-1 overflow-hidden rounded-[var(--radius-pieza)] bg-superficie-2 lg:max-h-[calc(100svh-8rem)]"
         onTouchStart={(e) => (toque.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (toque.current === null) return;
