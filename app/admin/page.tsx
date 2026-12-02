@@ -101,7 +101,7 @@ async function Contenido({ searchParams }: { searchParams: Promise<Record<string
                       <span className="shrink-0 tabular-nums text-tinta-suave">{m.unidades} u.</span>
                     </div>
                     <div className="mt-1 h-1.5 rounded-full bg-superficie-2">
-                      <div className="h-1.5 rounded-full" style={{ width: `${(m.unidades / maximo) * 100}%`, background: "#5b7f3f" }} />
+                      <div className="h-1.5 rounded-full" style={{ width: `${(m.unidades / maximo) * 100}%`, background: "var(--grafico)" }} />
                     </div>
                   </li>
                 );

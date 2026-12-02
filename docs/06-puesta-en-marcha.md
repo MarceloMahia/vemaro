@@ -41,6 +41,12 @@ Los productos, precios, testimonios y pedidos de demo **solo existen en local** 
    (alias/CBU en las instrucciones), las formas de entrega (activar el envío con su costo) y las páginas de
    políticas (son borradores razonables, no asesoramiento legal).
 
+## Actualizaciones de la base
+
+Cada archivo nuevo en `supabase/migrations/` se aplica una sola vez, en orden: con `npx supabase db push` o
+pegándolo en Supabase → SQL Editor. Las migraciones de datos (como `20261202000100_marca_oliva.sql`) no pisan
+lo que ya se haya editado desde el panel.
+
 ## Mantenimiento
 
 - **Respaldo:** el plan gratuito de Supabase no tiene backups descargables; programar un `pg_dump` diario

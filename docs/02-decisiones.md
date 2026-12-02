@@ -114,3 +114,27 @@ se agrega otra que la reemplaza.
 - **Contexto:** el HTML decía «Marcell» (plantilla del curso) pero el producto, el repo y el dominio son Vemaro.
 - **Decisión:** los datos iniciales usan Vemaro. Nombre, logo, favicon y colores se cambian desde el panel.
 - **Consecuencias:** el logo «Marcell» queda en `public/img/legacy/` por si se quiere recuperar.
+
+### D-17 · Marca Vemaro: logo, verde oliva y modo oscuro en una sola definición
+- **Contexto:** la tienda usaba el nombre como logo y una paleta salvia/terracota; la marca tiene su sello
+  circular (el de Instagram) y pidió verde oliva con versión oscura. El panel era siempre claro.
+- **Decisión:** el sello (`public/marca/logo.png`) es el logo por defecto, acompañado del nombre porque a
+  40 px el texto del sello no se lee; favicon, ícono de celular, imagen para compartir y emails lo usan.
+  Paleta crema + oliva (`#5b6a2e`) + caramelo (`#a3561f`). Cada token se define una vez con `light-dark()`:
+  el sistema elige el modo y la persona puede forzarlo (tienda y panel). Los neutros oscuros se mezclan con
+  `color-mix` desde el color primario (no con `oklch` relativo: con colores casi grises el tono se pierde y
+  vira al rosa). Detalles: ramitas de olivo, brillos, vela que titila, sello giratorio, cinta de frases
+  editable, apariciones al hacer scroll sin JavaScript; todo se apaga con «reducir movimiento».
+- **Consecuencias:** los nombres de los tokens se conservan (`salvia` = primario, `arcilla` = acento) para no
+  tocar cientos de clases. La migración 07 actualiza colores y textos solo si siguen con los valores de partida.
+  Si se sube un logo en alta resolución desde Configuración, reemplaza al sello en toda la tienda.
+
+### D-18 · Sin caché de fetch para las lecturas públicas
+- **Contexto:** la auditoría mostró que un build nuevo podía prerenderizar la portada con productos de un
+  build anterior: Next guardaba cada respuesta de Supabase en `.next/cache/fetch-cache`, que Netlify conserva
+  entre deploys.
+- **Decisión:** el cliente público pide con `cache: "no-store"`; la única caché es la de `'use cache'`, con
+  etiquetas que el panel invalida al guardar.
+- **Consecuencias:** después de un deploy se ve siempre el catálogo real; la prueba de punta a punta del panel
+  confirma que los cambios siguen apareciendo al instante.
+

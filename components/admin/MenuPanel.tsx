@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -14,7 +15,10 @@ export function MenuPanel({ grupos, nombreTienda, pendientes }: { grupos: GrupoM
   const contenido = (
     <nav aria-label="Panel" className="flex h-full flex-col">
       <div className="flex h-16 items-center justify-between border-b border-linea px-5">
-        <Link href="/admin" className="font-display text-xl tracking-[0.2em] uppercase">{nombreTienda}</Link>
+        <Link href="/admin" className="flex items-center gap-2.5">
+          <Image src="/marca/logo.png" alt="" width={32} height={32} sizes="32px" className="h-8 w-8 rounded-full ring-1 ring-linea" />
+          <span className="font-display text-xl tracking-[0.2em] uppercase">{nombreTienda}</span>
+        </Link>
         <button type="button" className="btn btn-fantasma btn-icono lg:hidden" onClick={() => setAbierto(false)} aria-label="Cerrar menú">
           <Icono nombre="cerrar" />
         </button>
@@ -37,7 +41,7 @@ export function MenuPanel({ grupos, nombreTienda, pendientes }: { grupos: GrupoM
                       <Icono nombre={i.icono} tamano={18} />
                       <span className="flex-1">{i.nombre}</span>
                       {n > 0 && (
-                        <span className={`rounded-full px-1.5 text-xs font-semibold ${activo ? "bg-white/20" : "bg-arcilla text-white"}`}>{n}</span>
+                        <span className={`rounded-full px-1.5 text-xs font-semibold ${activo ? "bg-white/20" : "bg-arcilla text-sobre-arcilla"}`}>{n}</span>
                       )}
                     </Link>
                   </li>
@@ -60,11 +64,11 @@ export function MenuPanel({ grupos, nombreTienda, pendientes }: { grupos: GrupoM
       <button type="button" className="btn btn-fantasma btn-icono lg:hidden" onClick={() => setAbierto(true)} aria-label="Abrir menú" aria-expanded={abierto}>
         <Icono nombre="menu" />
       </button>
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-linea bg-superficie lg:block">{contenido}</aside>
+      <div className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-linea bg-superficie lg:block">{contenido}</div>
       {abierto && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-black/40" onClick={() => setAbierto(false)} aria-hidden="true" />
-          <aside className="absolute inset-y-0 left-0 w-72 bg-superficie shadow-fuerte" onClick={(e) => (e.target as HTMLElement).closest("a") && setAbierto(false)}>{contenido}</aside>
+          <div className="absolute inset-y-0 left-0 w-72 bg-superficie shadow-fuerte" onClick={(e) => (e.target as HTMLElement).closest("a") && setAbierto(false)}>{contenido}</div>
         </div>
       )}
     </>

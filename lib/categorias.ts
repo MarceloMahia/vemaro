@@ -30,3 +30,8 @@ export function rutaCategoria(categorias: CategoriaPublica[], slug: string): Cat
   }
   return ruta;
 }
+
+/** Solo las ramas con productos publicados: el menú y el pie no llevan a páginas vacías. */
+export function conProductos(arbol: NodoCategoria[]): NodoCategoria[] {
+  return arbol.filter((c) => c.cantidad > 0).map((c) => ({ ...c, hijas: conProductos(c.hijas) }));
+}

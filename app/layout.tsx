@@ -22,7 +22,11 @@ export async function generateMetadata(): Promise<Metadata> {
     description: c.descripcion ?? undefined,
     keywords: c.palabras_clave?.split(",").map((s) => s.trim()).filter(Boolean),
     applicationName: c.nombre_comercial,
-    icons: { icon: c.favicon_url ?? "/icono.svg" },
+    // Ícono de la pestaña: el subido en Configuración o el sello de la marca
+    icons: {
+      icon: c.favicon_url ?? [{ url: "/favicon.ico", sizes: "any" }, { url: "/marca/favicon-48.png", type: "image/png", sizes: "48x48" }],
+      apple: "/marca/apple-icon.png",
+    },
     openGraph: {
       type: "website",
       locale: "es_AR",
@@ -38,8 +42,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f2ea" },
-    { media: "(prefers-color-scheme: dark)", color: "#1c1a17" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f3e9" },
+    { media: "(prefers-color-scheme: dark)", color: "#191b15" },
   ],
 };
 

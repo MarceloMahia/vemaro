@@ -11,6 +11,7 @@ export const metadata: Metadata = { title: "Contenido" };
 const BLOQUES = [
   { clave: "aviso_superior", titulo: "Barra de aviso superior", ayuda: "Texto corto arriba de todo (ej.: «Envío gratis desde $60.000»).", campos: ["titulo"] },
   { clave: "portada", titulo: "Banner principal de la portada", ayuda: "Se muestra si no hay banners activos.", campos: ["titulo", "subtitulo", "imagen", "enlace"] },
+  { clave: "cinta", titulo: "Cinta de frases (debajo de la portada)", ayuda: "Una frase corta por línea (ej.: «Velas aromáticas»). Se desplazan de costado entre brillos. Si queda vacía, la cinta no se muestra.", campos: ["cuerpo"] },
   { clave: "beneficios", titulo: "Franja de beneficios", ayuda: "Hasta 4 beneficios con ícono.", campos: ["titulo"] },
   { clave: "personalizados", titulo: "Sección de productos personalizados", campos: ["titulo", "subtitulo", "cuerpo", "imagen", "enlace"] },
   { clave: "nosotros_resumen", titulo: "Resumen «Nuestro taller»", campos: ["titulo", "cuerpo", "imagen", "enlace"] },

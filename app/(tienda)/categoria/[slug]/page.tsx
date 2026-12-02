@@ -23,6 +23,8 @@ export async function generateMetadata(props: PageProps<"/categoria/[slug]">): P
     title: c.seo_titulo ?? c.nombre,
     description: descripcion,
     alternates: { canonical: `/categoria/${c.slug}` },
+    // Una categoría todavía sin productos no se indexa (contenido vacío); vuelve a indexarse sola al cargar productos
+    ...(c.cantidad > 0 ? {} : { robots: { index: false, follow: true } }),
     openGraph: { title: c.seo_titulo ?? c.nombre, description: descripcion, ...(c.imagen_url ? { images: [c.imagen_url] } : {}) },
   };
 }

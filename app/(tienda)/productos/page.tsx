@@ -17,7 +17,7 @@ export default function PaginaProductos(props: PageProps<"/productos">) {
       <Migas items={[{ nombre: "Tienda", href: "/productos" }]} />
       <header className="mt-6 mb-10 max-w-2xl">
         <h1 className="titulo-display text-5xl sm:text-6xl">Tienda</h1>
-        <p className="mt-3 text-tinta-suave">Velas de soja, piezas de yeso y regalos hechos a mano, en tandas pequeñas.</p>
+        <p className="mt-3 text-tinta-suave">Regalos, souvenirs, deco para el hogar y velas aromáticas, hechos a mano.</p>
       </header>
       <Suspense fallback={<EsqueletoCatalogo />}>
         <Resultados searchParams={props.searchParams} />

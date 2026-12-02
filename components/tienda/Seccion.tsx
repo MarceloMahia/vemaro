@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icono } from "@/components/ui/Icono";
+import { Brillo } from "./Adornos";
 
 export function EncabezadoSeccion({
   etiqueta,
@@ -17,7 +18,12 @@ export function EncabezadoSeccion({
   return (
     <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div className="max-w-2xl">
-        {etiqueta && <p className="etiqueta mb-2">{etiqueta}</p>}
+        {etiqueta && (
+          <p className="etiqueta mb-2 flex items-center gap-2">
+            <Brillo className="h-3 w-3 text-arcilla" />
+            {etiqueta}
+          </p>
+        )}
         <h2 id={id} className="titulo-display text-[2.1rem] sm:text-5xl">{titulo}</h2>
         {bajada && <p className="mt-3 text-tinta-suave">{bajada}</p>}
       </div>

@@ -9,7 +9,7 @@ import { Markdown } from "@/components/ui/Markdown";
 import type { Bloque, EstadoAccion, Pagina } from "@/lib/tipos";
 import { Formulario } from "@/components/ui/Formulario";
 
-const ICONOS_BENEFICIOS: [string, string][] = [["hand", "Mano"], ["leaf", "Hoja"], ["truck", "Camión"], ["lock", "Candado"], ["gift", "Regalo"], ["flame", "Llama"], ["corazon", "Corazón"], ["tarjeta", "Tarjeta"], ["reloj", "Reloj"], ["brillo", "Brillo"]];
+const ICONOS_BENEFICIOS: [string, string][] = [["hand", "Mano"], ["leaf", "Hoja"], ["truck", "Camión"], ["lock", "Candado"], ["gift", "Regalo"], ["flame", "Llama"], ["corazon", "Corazón"], ["tarjeta", "Tarjeta"], ["reloj", "Reloj"], ["brillo", "Brillo"], ["vela", "Vela"], ["whatsapp", "WhatsApp"], ["caja", "Caja"]];
 
 function Texto({ nombre, etiqueta, valor, area, ayuda }: { nombre: string; etiqueta: string; valor?: string | null; area?: boolean; ayuda?: string }) {
   return (

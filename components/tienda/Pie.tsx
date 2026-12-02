@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { Icono } from "@/components/ui/Icono";
-import { armarArbol } from "@/lib/categorias";
+import { armarArbol, conProductos } from "@/lib/categorias";
 import { obtenerBloques, obtenerCategorias, obtenerConfiguracion, obtenerMetodos, obtenerPaginas } from "@/lib/repos/publico";
 import { enlaceWhatsapp } from "@/lib/whatsapp";
+import { Brillo, Ramita } from "./Adornos";
 import { FormNewsletter } from "./FormNewsletter";
 import { Logo } from "./Logo";
 
@@ -15,18 +16,19 @@ export async function Pie() {
     obtenerBloques(),
     obtenerMetodos(),
   ]);
-  const arbol = armarArbol(categorias);
+  const arbol = conProductos(armarArbol(categorias));
   const wa = enlaceWhatsapp(config.whatsapp, config.whatsapp_mensaje ?? "¡Hola! Quería hacer una consulta.");
   const news = bloques.newsletter;
   const ubicacion = [config.direccion, config.ciudad, config.provincia].filter(Boolean).join(", ");
 
   return (
-    <footer className="mt-24 border-t border-linea bg-superficie-2/60">
+    <footer className="relative mt-24 overflow-hidden border-t border-linea bg-superficie-2/60">
+      <Ramita className="pointer-events-none absolute -top-2 -right-6 w-56 rotate-[8deg] text-salvia opacity-25 sm:w-72" />
       {news && (
         <section className="border-b border-linea" aria-labelledby="titulo-newsletter">
           <div className="contenedor grid gap-6 py-12 md:grid-cols-[1.2fr_1fr] md:items-center">
             <div>
-              <p className="etiqueta mb-2">Newsletter</p>
+              <p className="etiqueta mb-2 flex items-center gap-2"><Brillo className="h-3 w-3 text-arcilla" /> Newsletter</p>
               <h2 id="titulo-newsletter" className="titulo-display text-3xl sm:text-4xl">{news.titulo}</h2>
               {news.subtitulo && <p className="mt-2 max-w-prose text-tinta-suave">{news.subtitulo}</p>}
             </div>
@@ -37,8 +39,9 @@ export async function Pie() {
 
       <div className="contenedor grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
-          <Logo nombre={config.nombre_comercial} logoUrl={config.logo_url} />
-          {config.descripcion && <p className="mt-4 max-w-xs text-sm text-tinta-suave">{config.descripcion}</p>}
+          <Logo nombre={config.nombre_comercial} logoUrl={config.logo_url} tamano="grande" />
+          {config.eslogan && <p className="mt-5 font-display text-2xl leading-snug italic">{config.eslogan}</p>}
+          {config.descripcion && <p className="mt-2 max-w-xs text-sm text-tinta-suave">{config.descripcion}</p>}
           <div className="mt-5 flex gap-1">
             {config.instagram && (
               <a href={`https://www.instagram.com/${config.instagram}/`} target="_blank" rel="noopener noreferrer" className="btn btn-fantasma btn-icono" aria-label={`Instagram @${config.instagram}`}>
@@ -119,7 +122,9 @@ export async function Pie() {
 
       <div className="border-t border-linea">
         <div className="contenedor flex flex-col gap-2 py-5 text-xs text-tinta-suave sm:flex-row sm:items-center sm:justify-between">
-          <p>© <Anio /> {config.nombre_comercial}. Hecho a mano.</p>
+          <p className="flex items-center gap-1.5">
+            © <Anio /> {config.nombre_comercial}. Hecho a mano con <Icono nombre="corazon" tamano={14} className="text-arcilla" titulo="amor" />
+          </p>
           <p className="flex gap-4">
             <Link href="/cambios-y-devoluciones" className="hover:text-tinta">Botón de arrepentimiento</Link>
             <Link href="/terminos" className="hover:text-tinta">Términos</Link>

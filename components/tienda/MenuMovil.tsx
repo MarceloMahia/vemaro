@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Icono } from "@/components/ui/Icono";
 import type { NodoCategoria } from "@/lib/categorias";
+import { Brillo } from "./Adornos";
+import { SelectorTema } from "./SelectorTema";
 
 /** Menú lateral para celulares: un solo manejador, cierre con Escape, foco atrapado en el panel. */
 export function MenuMovil({
@@ -48,7 +50,7 @@ export function MenuMovil({
       >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between border-b border-linea px-5 py-4">
-            <span className="etiqueta">Menú</span>
+            <span className="etiqueta flex items-center gap-2"><Brillo className="h-3 w-3 text-arcilla" /> Menú</span>
             <button type="button" className="btn btn-fantasma btn-icono" aria-label="Cerrar menú" onClick={() => setAbierto(false)}>
               <Icono nombre="cerrar" />
             </button>
@@ -88,6 +90,10 @@ export function MenuMovil({
               ))}
             </ul>
           </nav>
+          <div className="flex items-center justify-between border-t border-linea px-5 py-3">
+            <span className="text-sm text-tinta-suave">Modo día / noche</span>
+            <SelectorTema />
+          </div>
         </div>
       </dialog>
     </>
