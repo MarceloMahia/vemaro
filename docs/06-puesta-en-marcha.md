@@ -28,7 +28,10 @@ Los productos, precios, testimonios y pedidos de demo **solo existen en local** 
    `cambio-email.html` (enlaces con `token_hash`, funcionan aunque se abran en otro dispositivo) y configurar
    un SMTP propio (el de Supabase tiene un límite bajo de envíos).
 4. **Netlify:** conectar el repositorio. Variables: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`,
-   `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Netlify detecta Next.js solo (`netlify.toml` fija el comando).
+   `NEXT_PUBLIC_SUPABASE_ANON_KEY` (la clave *anon* o la *publishable* `sb_publishable_…`; nunca la
+   *service_role* ni la `sb_secret_…`), con el mismo valor en todos los contextos. Son públicas por diseño:
+   `netlify.toml` las excluye del escaneo de secretos aunque se marquen como secretas. Netlify detecta
+   Next.js solo (`netlify.toml` fija el comando). Después de cargarlas o cambiarlas, hace falta un deploy nuevo.
 5. **Primer administrador:** registrarse en la tienda, verificar el email y en el SQL Editor de Supabase:
    ```sql
    update public.perfiles set rol = 'admin' where email = 'tu@email.com';

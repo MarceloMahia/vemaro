@@ -5,6 +5,9 @@
 [build.environment]
   NODE_VERSION = "22"
   NEXT_TELEMETRY_DISABLED = "1"
+  # Las NEXT_PUBLIC_* van al navegador por diseño (la seguridad la da la RLS de Supabase):
+  # si se marcan como secretas en Netlify, el escaneo de secretos frenaría el build al verlas en el JS.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SITE_URL,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY"
 
 # Las variables NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_ANON_KEY
 # se cargan en Site configuration → Environment variables (ver docs/06-puesta-en-marcha.md).
