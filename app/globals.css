@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   Sistema de diseño (D-15)
+   Tienda: cera (crema), salvia (verde de la cinta), arcilla (terracota), tinta.
+   Los colores de marca vienen de Configuración (--marca-*), con valores por defecto.
+   Modo noche: html[data-tema="noche"] (se elige en la tienda; respeta el sistema si no se eligió).
+   ===================================================================== */
+
+:root {
+  --marca-primario: #55664a;
+  --marca-secundario: #b5653f;
+  --marca-fondo: #f7f2ea;
+
+  --fondo: var(--marca-fondo);
+  --superficie: #fffdf9;
+  --superficie-2: color-mix(in oklab, var(--marca-fondo) 70%, #e9dfcf);
+  --tinta: #2b2722;
+  --tinta-suave: #5f574e;
+  --linea: #e3d9ca;
+  --salvia: var(--marca-primario);
+  --salvia-fuerte: color-mix(in oklab, var(--marca-primario) 78%, black);
+  --salvia-suave: color-mix(in oklab, var(--marca-primario) 14%, white);
+  --sobre-salvia: #ffffff;
+  --arcilla: var(--marca-secundario);
+  --arcilla-texto: color-mix(in oklab, var(--marca-secundario) 78%, black);
+  --arcilla-suave: color-mix(in oklab, var(--marca-secundario) 14%, white);
+  --peligro: #a33a2b;
+  --peligro-suave: #f7e3df;
+  --exito: #3f6b3a;
+  --exito-suave: #e2efdc;
+  --aviso: #8a5a00;
+  --aviso-suave: #f8ecd2;
+  --info: #2f5c7a;
+  --info-suave: #dde9f1;
+  --sombra: 0 1px 2px rgb(43 39 34 / 0.06), 0 8px 24px -12px rgb(43 39 34 / 0.18);
+  --sombra-fuerte: 0 2px 4px rgb(43 39 34 / 0.06), 0 24px 48px -20px rgb(43 39 34 / 0.35);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="dia"]) {
+    --fondo: #1c1a17;
+    --superficie: #25221e;
+    --superficie-2: #2d2a25;
+    --tinta: #f2ece2;
+    --tinta-suave: #bdb2a3;
+    --linea: #3b362f;
+    --salvia: color-mix(in oklab, var(--marca-primario) 50%, white);
+    --salvia-fuerte: color-mix(in oklab, var(--marca-primario) 35%, white);
+    --salvia-suave: color-mix(in oklab, var(--marca-primario) 30%, #1c1a17);
+    --sobre-salvia: #1c1a17;
+    --arcilla: color-mix(in oklab, var(--marca-secundario) 65%, white);
+    --arcilla-texto: color-mix(in oklab, var(--marca-secundario) 55%, white);
+    --arcilla-suave: color-mix(in oklab, var(--marca-secundario) 25%, #1c1a17);
+    --peligro: #f09b8c;
+    --peligro-suave: #3d2420;
+    --exito: #a8cf9c;
+    --exito-suave: #23311f;
+    --aviso: #f0c46a;
+    --aviso-suave: #3a2f17;
+    --info: #9cc5e2;
+    --info-suave: #1f2c36;
+    --sombra: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+    --sombra-fuerte: 0 2px 4px rgb(0 0 0 / 0.3), 0 24px 48px -20px rgb(0 0 0 / 0.7);
+    color-scheme: dark;
+  }
+}
+
+:root[data-tema="noche"] {
+  --fondo: #1c1a17;
+  --superficie: #25221e;
+  --superficie-2: #2d2a25;
+  --tinta: #f2ece2;
+  --tinta-suave: #bdb2a3;
+  --linea: #3b362f;
+  --salvia: color-mix(in oklab, var(--marca-primario) 50%, white);
+  --salvia-fuerte: color-mix(in oklab, var(--marca-primario) 35%, white);
+  --salvia-suave: color-mix(in oklab, var(--marca-primario) 30%, #1c1a17);
+  --sobre-salvia: #1c1a17;
+  --arcilla: color-mix(in oklab, var(--marca-secundario) 65%, white);
+  --arcilla-texto: color-mix(in oklab, var(--marca-secundario) 55%, white);
+  --arcilla-suave: color-mix(in oklab, var(--marca-secundario) 25%, #1c1a17);
+  --peligro: #f09b8c;
+  --peligro-suave: #3d2420;
+  --exito: #a8cf9c;
+  --exito-suave: #23311f;
+  --aviso: #f0c46a;
+  --aviso-suave: #3a2f17;
+  --info: #9cc5e2;
+  --info-suave: #1f2c36;
+  --sombra: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --sombra-fuerte: 0 2px 4px rgb(0 0 0 / 0.3), 0 24px 48px -20px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+/* El panel tiene su propia paleta neutra y siempre clara: es una herramienta de trabajo. */
+[data-zona="panel"] {
+  --fondo: #f5f4f1;
+  --superficie: #ffffff;
+  --superficie-2: #f0eee9;
+  --tinta: #24221f;
+  --tinta-suave: #5d5852;
+  --linea: #e2dfd8;
+  --salvia: var(--marca-primario);
+  --salvia-fuerte: color-mix(in oklab, var(--marca-primario) 78%, black);
+  --salvia-suave: color-mix(in oklab, var(--marca-primario) 12%, white);
+  --sobre-salvia: #ffffff;
+  --arcilla: var(--marca-secundario);
+  --arcilla-texto: color-mix(in oklab, var(--marca-secundario) 78%, black);
+  --arcilla-suave: color-mix(in oklab, var(--marca-secundario) 12%, white);
+  --peligro: #a33a2b;
+  --peligro-suave: #f7e3df;
+  --exito: #3f6b3a;
+  --exito-suave: #e2efdc;
+  --aviso: #8a5a00;
+  --aviso-suave: #f8ecd2;
+  --info: #2f5c7a;
+  --info-suave: #dde9f1;
+  --sombra: 0 1px 2px rgb(36 34 31 / 0.05), 0 4px 12px -6px rgb(36 34 31 / 0.12);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-tinta: var(--tinta);
+  --color-tinta-suave: var(--tinta-suave);
+  --color-linea: var(--linea);
+  --color-salvia: var(--salvia);
+  --color-salvia-fuerte: var(--salvia-fuerte);
+  --color-salvia-suave: var(--salvia-suave);
+  --color-sobre-salvia: var(--sobre-salvia);
+  --color-arcilla: var(--arcilla);
+  --color-arcilla-texto: var(--arcilla-texto);
+  --color-arcilla-suave: var(--arcilla-suave);
+  --color-peligro: var(--peligro);
+  --color-peligro-suave: var(--peligro-suave);
+  --color-exito: var(--exito);
+  --color-exito-suave: var(--exito-suave);
+  --color-aviso: var(--aviso);
+  --color-aviso-suave: var(--aviso-suave);
+  --color-info: var(--info);
+  --color-info-suave: var(--info-suave);
+  --font-display: var(--fuente-display), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--fuente-texto), "Jost", system-ui, sans-serif;
+  --shadow-suave: var(--sombra);
+  --shadow-fuerte: var(--sombra-fuerte);
+  --radius-pieza: 1.25rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--fondo);
+    color: var(--tinta);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--salvia-suave);
+    color: var(--tinta);
+  }
+  :focus-visible {
+    outline: 2px solid var(--salvia);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .contenedor {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .contenedor { padding-inline: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .contenedor { padding-inline: 2rem; }
+  }
+
+  /* Versalitas espaciadas, como la etiqueta del frasco */
+  .etiqueta {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+  }
+  .titulo-display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    border: 1px solid transparent;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+  .btn-primario { background: var(--salvia); color: var(--sobre-salvia); }
+  .btn-primario:hover:not(:disabled) { background: var(--salvia-fuerte); }
+  .btn-secundario { background: transparent; color: var(--tinta); border-color: color-mix(in oklab, var(--tinta) 30%, transparent); }
+  .btn-secundario:hover:not(:disabled) { border-color: var(--tinta); background: color-mix(in oklab, var(--tinta) 5%, transparent); }
+  .btn-fantasma { background: transparent; color: var(--tinta); }
+  .btn-fantasma:hover:not(:disabled) { background: color-mix(in oklab, var(--tinta) 7%, transparent); }
+  .btn-peligro { background: var(--peligro); color: #fff; }
+  .btn-peligro:hover:not(:disabled) { background: color-mix(in oklab, var(--peligro) 85%, black); }
+  .btn-whatsapp { background: #1f7a4d; color: #fff; }
+  .btn-whatsapp:hover:not(:disabled) { background: #186640; }
+  .btn-chico { min-height: 2.25rem; padding: 0.375rem 0.875rem; font-size: 0.875rem; }
+  .btn-icono { min-height: 2.5rem; min-width: 2.5rem; padding: 0.5rem; border-radius: 999px; }
+
+  .campo {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+    color: var(--tinta);
+    font: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .campo::placeholder { color: color-mix(in oklab, var(--tinta-suave) 75%, transparent); }
+  .campo:focus { outline: none; border-color: var(--salvia); box-shadow: 0 0 0 3px var(--salvia-suave); }
+  .campo[aria-invalid="true"] { border-color: var(--peligro); }
+  textarea.campo { min-height: 6rem; resize: vertical; }
+  select.campo {
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23857a6d' stroke-width='1.8' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+  }
+  .rotulo { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.375rem; color: var(--tinta); }
+  .ayuda { font-size: 0.8rem; color: var(--tinta-suave); margin-top: 0.25rem; }
+  .error-campo { font-size: 0.8rem; color: var(--peligro); margin-top: 0.25rem; }
+
+  .tarjeta {
+    background: var(--superficie);
+    border: 1px solid var(--linea);
+    border-radius: 1rem;
+  }
+
+  /* Imagen con forma de arco (evoca velas y molduras de yeso) */
+  .arco { border-radius: 999px 999px 1.25rem 1.25rem; overflow: hidden; }
+
+  .grano {
+    position: relative;
+    isolation: isolate;
+  }
+  .grano::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.3 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .prosa { line-height: 1.75; }
+  .prosa h2 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 500; margin: 2rem 0 0.75rem; line-height: 1.2; }
+  .prosa h3 { font-weight: 600; font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
+  .prosa p { margin: 0 0 1rem; }
+  .prosa ul, .prosa ol { margin: 0 0 1rem; padding-left: 1.25rem; }
+  .prosa ul { list-style: disc; }
+  .prosa ol { list-style: decimal; }
+  .prosa li { margin: 0.25rem 0; }
+  .prosa a { color: var(--salvia); text-decoration: underline; text-underline-offset: 3px; }
+  .prosa strong { font-weight: 600; }
+  .prosa > :first-child { margin-top: 0; }
+
+  .desplazable { scrollbar-width: thin; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+  .desplazable > * { scroll-snap-align: start; }
+
+  .esqueleto {
+    background: linear-gradient(90deg, var(--superficie-2), color-mix(in oklab, var(--superficie-2) 50%, var(--superficie)), var(--superficie-2));
+    background-size: 200% 100%;
+    animation: brillo 1.4s ease-in-out infinite;
+    border-radius: 0.5rem;
+  }
+}
+
+@keyframes brillo {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.aparecer { animation: aparecer 0.5s ease both; }
+
+@keyframes llama {
+  0%, 100% { transform: scaleY(1) rotate(-1deg); }
+  50% { transform: scaleY(1.06) rotate(1.5deg); }
+}
