@@ -9,7 +9,7 @@ import { clienteServidor } from "@/lib/supabase/servidor";
 import type { EstadoAccion } from "@/lib/tipos";
 import { casilla, entero, erroresPorCampo, textoOpcional, urlOpcional } from "@/lib/validaciones/comunes";
 
-const CLAVES = ["aviso_superior", "portada", "beneficios", "personalizados", "nosotros_resumen", "galeria", "testimonios", "newsletter"] as const;
+const CLAVES = ["aviso_superior", "portada", "cinta", "beneficios", "personalizados", "nosotros_resumen", "galeria", "testimonios", "newsletter"] as const;
 
 const esquemaBloque = z.object({
   clave: z.enum(CLAVES),

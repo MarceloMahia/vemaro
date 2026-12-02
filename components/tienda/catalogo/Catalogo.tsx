@@ -91,11 +91,15 @@ export async function Catalogo({ base, p, conCategorias }: { base: string; p: Pa
             </div>
           </div>
         ) : (
-          <GrillaProductos>
-            {resultado.items.map((prod, i) => (
-              <TarjetaProducto key={prod.id} p={prod} prioridad={i < 2} />
-            ))}
-          </GrillaProductos>
+          <>
+            {/* Título para lectores de pantalla: ordena los niveles (h1 de la página → h2 → h3 de cada producto) */}
+            <h2 className="sr-only">Productos</h2>
+            <GrillaProductos>
+              {resultado.items.map((prod, i) => (
+                <TarjetaProducto key={prod.id} p={prod} prioridad={i < 2} />
+              ))}
+            </GrillaProductos>
+          </>
         )}
 
         {paginas > 1 && (

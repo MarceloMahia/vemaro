@@ -200,7 +200,7 @@ export function FichaProducto({ p, whatsapp, mostrarStock, urlProducto, migas }:
           )}
 
           {wa && (
-            <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-secundario h-12 w-full">
+            <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-secundario h-12 w-full" data-con-whatsapp>
               <Icono nombre="whatsapp" tamano={20} /> Consultar por WhatsApp
             </a>
           )}

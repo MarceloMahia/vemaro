@@ -55,7 +55,8 @@ Para sacarlo de la tienda sin borrarlo: ícono del ojo (pasa a borrador) o estad
 
 ## Contenido del sitio
 
-**Contenido** → portada (título, texto, imagen y botones), franja de beneficios, sección de personalizados,
+**Contenido** → portada (título, texto, imagen y botones), **cinta de frases** (una por línea: se desplazan
+debajo de la portada), franja de beneficios, sección de personalizados,
 «Nuestro taller», banners con fechas, galería de trabajos, testimonios, preguntas frecuentes y páginas
 (nosotros, envíos, cambios, privacidad, términos). Lo que guardes se ve al instante.
 
@@ -64,6 +65,14 @@ Para sacarlo de la tienda sin borrarlo: ícono del ojo (pasa a borrador) o estad
 Nombre, logo, favicon, colores, moneda, WhatsApp, Instagram, TikTok, Facebook, dirección, horarios,
 mapa, pedido mínimo, **medios de pago** (con instrucciones: alias, CBU) y **formas de entrega** (costo,
 envío gratis desde un monto, punto de retiro).
+
+- **Logo:** si no subís uno, se usa el sello de Vemaro. Si subís el logo en alta resolución (PNG de 512 px o
+  más, con fondo transparente), reemplaza al sello en toda la tienda.
+- **Colores:** el verde oliva es el color primario y el caramelo el de acento (ofertas, contadores). El modo
+  oscuro se arma solo a partir de esos colores. Elegí un primario con color (no gris) para que el modo oscuro
+  conserve el tono.
+- **WhatsApp:** cargá el número (con código de país, sin espacios: `5491123456789`) para que aparezcan el botón
+  flotante y los botones de consulta.
 
 ## Equipo y permisos
 

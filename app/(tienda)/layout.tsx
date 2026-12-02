@@ -1,3 +1,4 @@
+import { Brillo } from "@/components/tienda/Adornos";
 import { BotonWhatsapp } from "@/components/tienda/BotonWhatsapp";
 import { Encabezado } from "@/components/tienda/Encabezado";
 import { Pie } from "@/components/tienda/Pie";
@@ -26,8 +27,12 @@ async function AvisoSuperior() {
   const aviso = bloques.aviso_superior;
   if (!aviso?.titulo) return null;
   return (
-    <div className="bg-salvia text-sobre-salvia">
-      <p className="contenedor py-2 text-center text-[0.8rem] tracking-[0.12em]">{aviso.titulo}</p>
-    </div>
+    <aside aria-label="Aviso de la tienda" className="bg-banda text-sobre-banda">
+      <p className="contenedor flex items-center justify-center gap-2 py-2 text-center text-[0.75rem] tracking-[0.04em] sm:text-[0.8rem] sm:tracking-[0.12em]">
+        <Brillo className="hidden h-3 w-3 shrink-0 opacity-80 sm:block" />
+        {aviso.titulo}
+        <Brillo className="hidden h-3 w-3 shrink-0 opacity-80 sm:block" />
+      </p>
+    </aside>
   );
 }

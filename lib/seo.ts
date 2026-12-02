@@ -19,7 +19,7 @@ export function ldNegocio(c: Configuracion) {
     name: c.nombre_comercial,
     description: c.descripcion ?? undefined,
     url: urlAbsoluta("/"),
-    logo: c.logo_url ? urlAbsoluta(c.logo_url) : urlAbsoluta("/icono.svg"),
+    logo: c.logo_url ? urlAbsoluta(c.logo_url) : urlAbsoluta("/marca/logo.png"),
     image: c.imagen_og_url ? urlAbsoluta(c.imagen_og_url) : undefined,
     email: c.email ?? undefined,
     telephone: c.telefono ?? undefined,

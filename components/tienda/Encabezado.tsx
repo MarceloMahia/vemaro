@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Icono } from "@/components/ui/Icono";
 import { obtenerSesion } from "@/lib/auth/sesion";
-import { armarArbol } from "@/lib/categorias";
+import { armarArbol, conProductos } from "@/lib/categorias";
 import { obtenerCarrito } from "@/lib/repos/carrito";
 import { obtenerCategorias, obtenerConfiguracion } from "@/lib/repos/publico";
 import { Buscador } from "./Buscador";
@@ -19,11 +19,11 @@ export const PAGINAS_MENU = [
 
 export async function Encabezado() {
   const [config, categorias] = await Promise.all([obtenerConfiguracion(), obtenerCategorias()]);
-  const arbol = armarArbol(categorias);
+  const arbol = conProductos(armarArbol(categorias));
 
   return (
     <header className="sticky top-0 z-40 border-b border-linea/80 bg-fondo/90 backdrop-blur-md supports-[backdrop-filter]:bg-fondo/75">
-      <div className="contenedor flex h-16 items-center gap-2 lg:h-20">
+      <div className="contenedor flex h-16 items-center gap-1 sm:gap-2 lg:h-20">
         <div className="flex flex-1 items-center gap-1 lg:hidden">
           <MenuMovil categorias={arbol} paginas={PAGINAS_MENU} />
         </div>
@@ -35,7 +35,7 @@ export async function Encabezado() {
             <div key={c.id} className="group relative">
               <Link
                 href={`/categoria/${c.slug}`}
-                className="flex items-center gap-1 rounded-full px-3 py-2 text-[0.95rem] hover:bg-tinta/5"
+                className="subrayado flex items-center gap-1 rounded-full px-3 py-2 text-[0.95rem]"
               >
                 {c.nombre}
                 {c.hijas.length > 0 && <Icono nombre="abajo" tamano={14} className="opacity-60" />}
@@ -61,17 +61,19 @@ export async function Encabezado() {
               )}
             </div>
           ))}
-          <Link href="/productos?personalizable=1" className="rounded-full px-3 py-2 text-[0.95rem] hover:bg-tinta/5">
+          <Link href="/productos?personalizable=1" className="subrayado rounded-full px-3 py-2 text-[0.95rem]">
             Personalizados
           </Link>
-          <Link href="/nosotros" className="rounded-full px-3 py-2 text-[0.95rem] hover:bg-tinta/5">
+          <Link href="/nosotros" className="subrayado rounded-full px-3 py-2 text-[0.95rem]">
             Nosotros
           </Link>
         </nav>
 
         <div className="flex flex-1 items-center justify-end gap-0.5 lg:flex-none">
           <Buscador />
-          <SelectorTema />
+          <span className="hidden lg:contents">
+            <SelectorTema />
+          </span>
           <Suspense fallback={<AccesosEsqueleto />}>
             <Accesos />
           </Suspense>
@@ -103,7 +105,7 @@ async function Accesos() {
       <Link href="/carrito" className="btn btn-fantasma btn-icono relative" aria-label={`Carrito, ${carrito.cantidad} productos`}>
         <Icono nombre="bolsa" />
         {carrito.cantidad > 0 && (
-          <span className="absolute top-0.5 right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-arcilla px-1 text-[0.7rem] font-semibold text-white">
+          <span className="absolute top-0.5 right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-arcilla px-1 text-[0.7rem] font-semibold text-sobre-arcilla">
             {carrito.cantidad > 99 ? "99+" : carrito.cantidad}
           </span>
         )}

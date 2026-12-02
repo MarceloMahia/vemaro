@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { salir } from "@/app/(tienda)/auth-acciones";
 import { MenuPanel } from "@/components/admin/MenuPanel";
+import { SelectorTema } from "@/components/tienda/SelectorTema";
 import { Icono } from "@/components/ui/Icono";
 import { menuPara } from "@/lib/auth/permisos";
 import { requierePermiso } from "@/lib/auth/sesion";
@@ -50,12 +51,13 @@ async function Marco({ children }: { children: React.ReactNode }) {
         <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b border-linea bg-superficie px-4 sm:px-6">
           <MenuPanel grupos={grupos} nombreTienda={config.nombre_comercial} pendientes={{ "/admin/pedidos": pedidos.count ?? 0, "/admin/mensajes": mensajes.count ?? 0 }} />
           <div className="flex-1" />
+          <SelectorTema />
           <details className="relative">
             <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full py-1 pr-3 pl-1 hover:bg-superficie-2">
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-salvia text-sm font-medium text-sobre-salvia" aria-hidden="true">
                 {(sesion.nombre ?? sesion.email).charAt(0).toUpperCase()}
               </span>
-              <span className="hidden text-sm sm:inline">{nombre}</span>
+              <span className="sr-only sm:not-sr-only sm:text-sm">{nombre}</span>
               <Icono nombre="abajo" tamano={14} />
             </summary>
             <div className="absolute right-0 mt-2 w-56 rounded-xl border border-linea bg-superficie p-2 shadow-fuerte">

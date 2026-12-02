@@ -1,124 +1,77 @@
 @import "tailwindcss";
 
 /* =====================================================================
-   Sistema de diseño (D-15)
-   Tienda: cera (crema), salvia (verde de la cinta), arcilla (terracota), tinta.
-   Los colores de marca vienen de Configuración (--marca-*), con valores por defecto.
-   Modo noche: html[data-tema="noche"] (se elige en la tienda; respeta el sistema si no se eligió).
+   Sistema de diseño (D-15, D-17)
+   Paleta verde oliva: crema (fondo), oliva (color primario), caramelo (acento), tinta oliva oscura.
+   Los nombres de los tokens se conservan («salvia» = color primario, «arcilla» = acento).
+   Los colores de marca vienen de Configuración (--marca-*): el resto se deriva de ellos, así la
+   tienda sirve para otro negocio cambiando tres colores.
+   Modo claro y oscuro en una sola definición con light-dark(): el sistema decide, salvo que la
+   persona elija en la tienda (html[data-tema="dia" | "noche"]). El panel usa la misma elección.
    ===================================================================== */
 
 :root {
-  --marca-primario: #55664a;
-  --marca-secundario: #b5653f;
-  --marca-fondo: #f7f2ea;
+  --marca-primario: #5b6a2e;
+  --marca-secundario: #a3561f;
+  --marca-fondo: #f5f3e9;
+  color-scheme: light dark;
 
-  --fondo: var(--marca-fondo);
-  --superficie: #fffdf9;
-  --superficie-2: color-mix(in oklab, var(--marca-fondo) 70%, #e9dfcf);
-  --tinta: #2b2722;
-  --tinta-suave: #5f574e;
-  --linea: #e3d9ca;
-  --salvia: var(--marca-primario);
-  --salvia-fuerte: color-mix(in oklab, var(--marca-primario) 78%, black);
-  --salvia-suave: color-mix(in oklab, var(--marca-primario) 14%, white);
-  --sobre-salvia: #ffffff;
-  --arcilla: var(--marca-secundario);
-  --arcilla-texto: color-mix(in oklab, var(--marca-secundario) 78%, black);
-  --arcilla-suave: color-mix(in oklab, var(--marca-secundario) 14%, white);
-  --peligro: #a33a2b;
-  --peligro-suave: #f7e3df;
-  --exito: #3f6b3a;
-  --exito-suave: #e2efdc;
-  --aviso: #8a5a00;
-  --aviso-suave: #f8ecd2;
-  --info: #2f5c7a;
-  --info-suave: #dde9f1;
-  --sombra: 0 1px 2px rgb(43 39 34 / 0.06), 0 8px 24px -12px rgb(43 39 34 / 0.18);
-  --sombra-fuerte: 0 2px 4px rgb(43 39 34 / 0.06), 0 24px 48px -20px rgb(43 39 34 / 0.35);
-  color-scheme: light;
+  /* Neutros: crema en claro; en oscuro, casi negro teñido con el color primario (oliva).
+     Se mezclan con color-mix (no con oklch relativo): con colores casi grises el tono se pierde y vira al rosa. */
+  --fondo: light-dark(var(--marca-fondo), color-mix(in oklab, var(--marca-primario) 14%, #101010));
+  --superficie: light-dark(color-mix(in oklab, var(--marca-fondo) 40%, white), color-mix(in oklab, var(--marca-primario) 16%, #161616));
+  --superficie-2: light-dark(color-mix(in oklab, var(--marca-fondo) 90%, var(--marca-primario)), color-mix(in oklab, var(--marca-primario) 18%, #1c1c1c));
+  --tinta: light-dark(#23261a, #eeecdf);
+  --tinta-suave: light-dark(#585b47, #b8b8a3);
+  --linea: light-dark(color-mix(in oklab, var(--marca-fondo) 84%, var(--marca-primario)), color-mix(in oklab, var(--marca-primario) 22%, #262626));
+
+  /* Primario (oliva) */
+  --salvia: light-dark(var(--marca-primario), oklch(from var(--marca-primario) 0.8 calc(c * 1.05) h));
+  --salvia-fuerte: light-dark(oklch(from var(--marca-primario) calc(l - 0.09) c h), oklch(from var(--marca-primario) 0.87 c h));
+  --salvia-suave: light-dark(oklch(from var(--marca-primario) 0.935 calc(c * 0.42) h), oklch(from var(--marca-primario) 0.3 calc(c * 0.55) h));
+  --sobre-salvia: light-dark(#ffffff, #171a10);
+  /* Bandas de color (aviso superior, sección de personalizados): oliva pleno en claro, oliva profundo en oscuro */
+  --banda: light-dark(var(--marca-primario), color-mix(in oklab, var(--marca-primario) 42%, #141414));
+  --sobre-banda: light-dark(#ffffff, #eeecdf);
+
+  /* Acento (caramelo): ofertas, contadores, estrellas */
+  --arcilla: light-dark(var(--marca-secundario), oklch(from var(--marca-secundario) 0.78 calc(c * 0.9) h));
+  --arcilla-texto: light-dark(oklch(from var(--marca-secundario) calc(l - 0.06) c h), oklch(from var(--marca-secundario) 0.82 calc(c * 0.85) h));
+  --arcilla-suave: light-dark(oklch(from var(--marca-secundario) 0.955 calc(c * 0.28) h), oklch(from var(--marca-secundario) 0.255 calc(c * 0.3) h));
+  --sobre-arcilla: light-dark(#ffffff, #171a10);
+
+  --peligro: light-dark(#a33a2b, #f09b8c);
+  --peligro-suave: light-dark(#f7e3df, #3d2420);
+  --exito: light-dark(#3f6b3a, #a8cf9c);
+  --exito-suave: light-dark(#e2efdc, #23311f);
+  --aviso: light-dark(#8a5a00, #f0c46a);
+  --aviso-suave: light-dark(#f8ecd2, #3a2f17);
+  --info: light-dark(#2f5c7a, #9cc5e2);
+  --info-suave: light-dark(#dde9f1, #1f2c36);
+  --whatsapp: #1f7a4d;
+  --whatsapp-fuerte: #186640;
+
+  --sombra: 0 1px 2px light-dark(rgb(35 38 26 / 0.06), rgb(0 0 0 / 0.3)), 0 8px 24px -12px light-dark(rgb(35 38 26 / 0.2), rgb(0 0 0 / 0.6));
+  --sombra-fuerte: 0 2px 4px light-dark(rgb(35 38 26 / 0.06), rgb(0 0 0 / 0.3)), 0 24px 48px -20px light-dark(rgb(35 38 26 / 0.38), rgb(0 0 0 / 0.75));
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema="dia"]) {
-    --fondo: #1c1a17;
-    --superficie: #25221e;
-    --superficie-2: #2d2a25;
-    --tinta: #f2ece2;
-    --tinta-suave: #bdb2a3;
-    --linea: #3b362f;
-    --salvia: color-mix(in oklab, var(--marca-primario) 50%, white);
-    --salvia-fuerte: color-mix(in oklab, var(--marca-primario) 35%, white);
-    --salvia-suave: color-mix(in oklab, var(--marca-primario) 30%, #1c1a17);
-    --sobre-salvia: #1c1a17;
-    --arcilla: color-mix(in oklab, var(--marca-secundario) 65%, white);
-    --arcilla-texto: color-mix(in oklab, var(--marca-secundario) 55%, white);
-    --arcilla-suave: color-mix(in oklab, var(--marca-secundario) 25%, #1c1a17);
-    --peligro: #f09b8c;
-    --peligro-suave: #3d2420;
-    --exito: #a8cf9c;
-    --exito-suave: #23311f;
-    --aviso: #f0c46a;
-    --aviso-suave: #3a2f17;
-    --info: #9cc5e2;
-    --info-suave: #1f2c36;
-    --sombra: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.6);
-    --sombra-fuerte: 0 2px 4px rgb(0 0 0 / 0.3), 0 24px 48px -20px rgb(0 0 0 / 0.7);
-    color-scheme: dark;
-  }
-}
+/* Elección manual en la tienda (se guarda en el navegador y se aplica antes de pintar) */
+:root[data-tema="dia"] { color-scheme: light; }
+:root[data-tema="noche"] { color-scheme: dark; }
 
-:root[data-tema="noche"] {
-  --fondo: #1c1a17;
-  --superficie: #25221e;
-  --superficie-2: #2d2a25;
-  --tinta: #f2ece2;
-  --tinta-suave: #bdb2a3;
-  --linea: #3b362f;
-  --salvia: color-mix(in oklab, var(--marca-primario) 50%, white);
-  --salvia-fuerte: color-mix(in oklab, var(--marca-primario) 35%, white);
-  --salvia-suave: color-mix(in oklab, var(--marca-primario) 30%, #1c1a17);
-  --sobre-salvia: #1c1a17;
-  --arcilla: color-mix(in oklab, var(--marca-secundario) 65%, white);
-  --arcilla-texto: color-mix(in oklab, var(--marca-secundario) 55%, white);
-  --arcilla-suave: color-mix(in oklab, var(--marca-secundario) 25%, #1c1a17);
-  --peligro: #f09b8c;
-  --peligro-suave: #3d2420;
-  --exito: #a8cf9c;
-  --exito-suave: #23311f;
-  --aviso: #f0c46a;
-  --aviso-suave: #3a2f17;
-  --info: #9cc5e2;
-  --info-suave: #1f2c36;
-  --sombra: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.6);
-  --sombra-fuerte: 0 2px 4px rgb(0 0 0 / 0.3), 0 24px 48px -20px rgb(0 0 0 / 0.7);
-  color-scheme: dark;
-}
-
-/* El panel tiene su propia paleta neutra y siempre clara: es una herramienta de trabajo. */
+/* El panel es una herramienta de trabajo: neutros más sobrios y el mismo modo claro/oscuro. */
 [data-zona="panel"] {
-  --fondo: #f5f4f1;
-  --superficie: #ffffff;
-  --superficie-2: #f0eee9;
-  --tinta: #24221f;
-  --tinta-suave: #5d5852;
-  --linea: #e2dfd8;
-  --salvia: var(--marca-primario);
-  --salvia-fuerte: color-mix(in oklab, var(--marca-primario) 78%, black);
-  --salvia-suave: color-mix(in oklab, var(--marca-primario) 12%, white);
-  --sobre-salvia: #ffffff;
-  --arcilla: var(--marca-secundario);
-  --arcilla-texto: color-mix(in oklab, var(--marca-secundario) 78%, black);
-  --arcilla-suave: color-mix(in oklab, var(--marca-secundario) 12%, white);
-  --peligro: #a33a2b;
-  --peligro-suave: #f7e3df;
-  --exito: #3f6b3a;
-  --exito-suave: #e2efdc;
-  --aviso: #8a5a00;
-  --aviso-suave: #f8ecd2;
-  --info: #2f5c7a;
-  --info-suave: #dde9f1;
-  --sombra: 0 1px 2px rgb(36 34 31 / 0.05), 0 4px 12px -6px rgb(36 34 31 / 0.12);
-  color-scheme: light;
+  --fondo: light-dark(#f4f4ef, color-mix(in oklab, var(--marca-primario) 10%, #121212));
+  --superficie: light-dark(#ffffff, color-mix(in oklab, var(--marca-primario) 12%, #181818));
+  --superficie-2: light-dark(#eeeee6, color-mix(in oklab, var(--marca-primario) 14%, #202020));
+  --tinta: light-dark(#23251d, #ecebe2);
+  --tinta-suave: light-dark(#5a5c50, #b4b5a6);
+  --linea: light-dark(#e0e0d6, color-mix(in oklab, var(--marca-primario) 16%, #2a2a2a));
+  --salvia-suave: light-dark(oklch(from var(--marca-primario) 0.94 calc(c * 0.4) h), oklch(from var(--marca-primario) 0.3 calc(c * 0.5) h));
+  --arcilla-suave: light-dark(oklch(from var(--marca-secundario) 0.955 calc(c * 0.25) h), oklch(from var(--marca-secundario) 0.29 calc(c * 0.4) h));
+  /* Barras del gráfico de ventas: validadas (banda de luminosidad, croma y contraste ≥ 3:1 sobre la superficie de cada modo) */
+  --grafico: light-dark(#5b7f3f, #7aa152);
+  --sombra: 0 1px 2px light-dark(rgb(35 37 29 / 0.05), rgb(0 0 0 / 0.3)), 0 4px 12px -6px light-dark(rgb(35 37 29 / 0.12), rgb(0 0 0 / 0.5));
 }
 
 @theme inline {
@@ -132,9 +85,13 @@
   --color-salvia-fuerte: var(--salvia-fuerte);
   --color-salvia-suave: var(--salvia-suave);
   --color-sobre-salvia: var(--sobre-salvia);
+  --color-banda: var(--banda);
+  --color-sobre-banda: var(--sobre-banda);
   --color-arcilla: var(--arcilla);
   --color-arcilla-texto: var(--arcilla-texto);
   --color-arcilla-suave: var(--arcilla-suave);
+  --color-sobre-arcilla: var(--sobre-arcilla);
+  --color-whatsapp: var(--whatsapp);
   --color-peligro: var(--peligro);
   --color-peligro-suave: var(--peligro-suave);
   --color-exito: var(--exito);
@@ -246,8 +203,8 @@
   .btn-fantasma:hover:not(:disabled) { background: color-mix(in oklab, var(--tinta) 7%, transparent); }
   .btn-peligro { background: var(--peligro); color: #fff; }
   .btn-peligro:hover:not(:disabled) { background: color-mix(in oklab, var(--peligro) 85%, black); }
-  .btn-whatsapp { background: #1f7a4d; color: #fff; }
-  .btn-whatsapp:hover:not(:disabled) { background: #186640; }
+  .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+  .btn-whatsapp:hover:not(:disabled) { background: var(--whatsapp-fuerte); }
   .btn-chico { min-height: 2.25rem; padding: 0.375rem 0.875rem; font-size: 0.875rem; }
   .btn-icono { min-height: 2.5rem; min-width: 2.5rem; padding: 0.5rem; border-radius: 999px; }
 
@@ -269,7 +226,7 @@
   select.campo {
     appearance: none;
     padding-right: 2.25rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23857a6d' stroke-width='1.8' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23858770' stroke-width='1.8' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.75rem center;
   }
@@ -297,7 +254,7 @@
     z-index: -1;
     pointer-events: none;
     opacity: 0.35;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.3 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.4 0 0 0 0 0.2 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   .prosa { line-height: 1.75; }
@@ -334,7 +291,80 @@
 }
 .aparecer { animation: aparecer 0.5s ease both; }
 
+/* =====================================================================
+   Detalles (D-17): pequeños movimientos que dan vida sin distraer.
+   Todos se apagan con «reducir movimiento» del sistema.
+   ===================================================================== */
+
+/* Llama de vela que titila */
 @keyframes llama {
-  0%, 100% { transform: scaleY(1) rotate(-1deg); }
-  50% { transform: scaleY(1.06) rotate(1.5deg); }
+  0%, 100% { transform: scale(1, 1) rotate(-1.5deg); opacity: 1; }
+  30% { transform: scale(0.96, 1.07) rotate(1.5deg); opacity: 0.92; }
+  60% { transform: scale(1.03, 0.97) rotate(-0.5deg); opacity: 1; }
 }
+.llama { transform-box: fill-box; transform-origin: 50% 100%; animation: llama 2.8s ease-in-out infinite; }
+
+/* Sello giratorio alrededor del logo */
+@keyframes girar { to { transform: rotate(360deg); } }
+.girar { animation: girar 48s linear infinite; }
+
+/* Flotar suave (brillos y ramitas decorativas) */
+@keyframes flotar {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(4deg); }
+}
+.flotar { animation: flotar 6s ease-in-out infinite; }
+.flotar-lento { animation: flotar 9s ease-in-out infinite; animation-delay: -3s; }
+
+/* Cinta que se desplaza con las frases de la marca (contenido duplicado para que el ciclo no se corte) */
+@keyframes desplazar { to { transform: translateX(-50%); } }
+.cinta-pista { display: flex; width: max-content; animation: desplazar 38s linear infinite; }
+.cinta:hover .cinta-pista, .cinta:focus-within .cinta-pista { animation-play-state: paused; }
+
+/* Botón de WhatsApp: un latido suave al llegar (3 veces) para que se note sin molestar */
+@keyframes latido {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.latido::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--whatsapp);
+  animation: latido 2.2s ease-out 1.5s 3 both;
+  z-index: -1;
+}
+
+/* Subrayado que crece en los enlaces del menú */
+.subrayado { background: linear-gradient(currentColor, currentColor) no-repeat left calc(100% - 0.35rem) / 0 1px; transition: background-size 0.3s ease; }
+.subrayado:hover, .subrayado:focus-visible, .subrayado[aria-current="page"] { background-size: calc(100% - 1.5rem) 1px; background-position-x: 0.75rem; }
+
+/* Tarjetas que se elevan apenas al pasar el mouse */
+.elevar { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+@media (hover: hover) {
+  .elevar:hover { transform: translateY(-3px); box-shadow: var(--sombra-fuerte); }
+}
+
+/* Aparición al hacer scroll, sin JavaScript (navegadores que soportan animaciones ligadas al scroll) */
+@keyframes revelar {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .revelar { animation: revelar linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .llama, .girar, .flotar, .flotar-lento, .cinta-pista, .latido::before { animation-name: none; }
+}
+
+/* En celulares, si la página ya tiene su propio botón de WhatsApp (ficha de producto), el flotante no tapa el texto */
+@media (max-width: 1023px) {
+  body:has([data-con-whatsapp]) .wa-flotante { display: none; }
+}
+
+/* Barras de desplazamiento finas en el color de la marca */
+html { scrollbar-color: color-mix(in oklab, var(--salvia) 45%, transparent) transparent; }

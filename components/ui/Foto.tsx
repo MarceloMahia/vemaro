@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Icono } from "./Icono";
+import { VelaIlustrada } from "@/components/tienda/Adornos";
 
 /**
  * Imagen optimizada (next/image: tamaños responsivos, AVIF/WebP, carga diferida).
@@ -21,13 +21,13 @@ export function Foto({
   ajuste?: "cover" | "contain";
 }) {
   if (!src) {
+    // Sin foto: una vela que titila sobre un degradé de la marca (si la imagen era decorativa, se oculta)
     return (
       <div
-        className={`flex h-full w-full items-center justify-center bg-superficie-2 text-tinta-suave/60 ${className}`}
-        role="img"
-        aria-label={alt}
+        className={`flex h-full w-full items-center justify-center bg-gradient-to-b from-salvia-suave to-superficie-2 text-salvia ${className}`}
+        {...(alt ? { role: "img", "aria-label": alt } : { "aria-hidden": true })}
       >
-        <Icono nombre="vela" tamano={40} trazo={1.2} />
+        <VelaIlustrada className="h-16 w-12 opacity-70" />
       </div>
     );
   }

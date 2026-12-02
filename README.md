@@ -32,6 +32,7 @@ Tienda en http://localhost:3000 · Panel en http://localhost:3000/admin
 | [05 · Pagos y envíos](docs/05-pagos-y-envios.md) | Qué hay y cómo sumar Mercado Pago y operadores logísticos |
 | [06 · Puesta en marcha](docs/06-puesta-en-marcha.md) | Desarrollo local, producción y mantenimiento |
 | [07 · Pruebas](docs/07-pruebas.md) | Suites y qué verifica cada una |
+| [08 · Auditoría 360](docs/08-auditoria.md) | Estética, experiencia, accesibilidad, SEO, rendimiento y seguridad: hallazgos y cambios |
 
 ## Estructura
 
