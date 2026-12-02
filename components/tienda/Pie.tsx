@@ -22,7 +22,7 @@ export async function Pie() {
   const ubicacion = [config.direccion, config.ciudad, config.provincia].filter(Boolean).join(", ");
 
   return (
-    <footer className="relative mt-24 overflow-hidden border-t border-linea bg-superficie-2/60">
+    <footer className="encastre relative mt-24 overflow-hidden border-t border-linea bg-superficie-2/60">
       <Ramita className="pointer-events-none absolute -top-2 -right-6 w-56 rotate-[8deg] text-salvia opacity-25 sm:w-72" />
       {news && (
         <section className="border-b border-linea" aria-labelledby="titulo-newsletter">

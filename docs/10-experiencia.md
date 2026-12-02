@@ -13,6 +13,18 @@ librerías (decisión D-21).
 | **Buscador con sugerencias** | Mientras se escribe aparecen productos con foto y precio, y las categorías que coinciden, con lo buscado resaltado (sin importar tildes). Flechas para recorrer, Enter para ir, Escape para cerrar, y «Ver los N resultados». En el celular ocupa toda la pantalla. |
 | **Transiciones entre páginas** | Al tocar una tarjeta, la foto «viaja» hasta la ficha del producto y el resto se funde. En navegadores sin soporte la navegación funciona igual, sin animación. Con «reducir movimiento» activado no anima. |
 
+## Ajustes de pantalla
+
+- **Portada a pantalla completa en escritorio:** ocupa exactamente la primera pantalla (debajo del aviso y el
+  encabezado) y la foto se adapta a la altura disponible. En notebooks de 768 px de alto la foto se cortaba.
+- **Encastre suave al desplazarse por la portada:** al soltar el scroll cerca del comienzo de una sección, la
+  página se acomoda para mostrarla entera. Es `scroll-snap` en modo «proximity»: no traba el desplazamiento si se
+  suelta lejos de un borde. Desde tablet y sin «reducir movimiento».
+- **Ficha de producto:** la foto principal nunca pasa el alto de la pantalla.
+- **Vistas previas de Netlify:** el recuadro vacío abajo al centro es la barra de comentarios de Netlify («Netlify
+  Drawer»), bloqueada por la política de seguridad de la tienda (solo permite marcos de Google Maps). En el sitio
+  publicado no aparece; se puede desactivar desde la configuración de Deploy Previews en Netlify.
+
 ## Rendimiento (medido, no estimado)
 
 Mismo build de producción de `main` y de esta rama, celular emulado con red lenta (1,6 Mb/s, 150 ms), tres corridas:

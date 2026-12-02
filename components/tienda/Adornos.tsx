@@ -109,7 +109,7 @@ export function Cinta({ frases }: { frases: string[] }) {
     </div>
   );
   return (
-    <section aria-label="Lo que hacemos" className="cinta overflow-hidden border-y border-linea bg-superficie py-4">
+    <section aria-label="Lo que hacemos" className="cinta encastre overflow-hidden border-y border-linea bg-superficie py-4">
       <p className="sr-only">{frases.join(" · ")}</p>
       <div className="cinta-pista" aria-hidden="true">
         {tira}
