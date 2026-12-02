@@ -1,6 +1,12 @@
-# Netlify detecta Next.js y usa su adaptador (renderizado en servidor, imágenes y caché).
+# Next.js en Netlify: el adaptador oficial arma el renderizado en servidor, las imágenes y la caché.
+# Se declara explícito (y fijado en package.json) porque el proyecto de Netlify nació como sitio
+# estático: sin esto publicaba la carpeta del repositorio tal cual y la portada daba 404.
 [build]
   command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
 
 [build.environment]
   NODE_VERSION = "22"
@@ -10,4 +16,4 @@
   SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SITE_URL,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY"
 
 # Las variables NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_ANON_KEY
-# se cargan en Site configuration → Environment variables (ver docs/06-puesta-en-marcha.md).
+# se cargan en Project configuration → Environment variables (ver docs/06-puesta-en-marcha.md).
