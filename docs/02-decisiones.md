@@ -154,3 +154,12 @@ se agrega otra que la reemplaza.
 - **Consecuencias:** Google no indexa esas URLs; Search Console puede listarlas como «soft 404», sin efecto
   en el posicionamiento del resto del sitio. Las rutas que no coinciden con ninguna sección sí devuelven 404.
 
+### D-21 · 21st.dev como referencia, no como dependencia
+- **Contexto:** se conectó 21st.dev para mejorar la experiencia. Sus componentes suelen depender de `motion`,
+  `vaul`, `sonner` o `cmdk` (10 a 40 KB de JavaScript cada una) y de la estructura de shadcn/ui, que la tienda no usa.
+- **Decisión:** usarlo como catálogo de patrones (drawer, autocomplete, quick view) y construir cada pieza con
+  `<dialog>`, CSS y React 19.3 (`<ViewTransition>`), con los tokens de la marca. Las piezas que se usan con una
+  interacción se cargan aparte, en reposo o al primer uso.
+- **Consecuencias:** las mejoras no agregan dependencias y el JavaScript hasta terminar de cargar quedó igual o
+  por debajo de antes. Si en el futuro se suma un componente de 21st.dev tal cual, medir antes y después.
+
