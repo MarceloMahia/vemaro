@@ -33,6 +33,7 @@ Tienda en http://localhost:3000 · Panel en http://localhost:3000/admin
 | [06 · Puesta en marcha](docs/06-puesta-en-marcha.md) | Desarrollo local, producción y mantenimiento |
 | [07 · Pruebas](docs/07-pruebas.md) | Suites y qué verifica cada una |
 | [08 · Auditoría 360](docs/08-auditoria.md) | Estética, experiencia, accesibilidad, SEO, rendimiento y seguridad: hallazgos y cambios |
+| [09 · Auditoría 2](docs/09-auditoria-2.md) | SEO, UX/UI, frontend y arquitectura: segunda ronda de mejoras e integración continua |
 
 ## Estructura
 

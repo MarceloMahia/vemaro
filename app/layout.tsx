@@ -4,9 +4,10 @@ import "./globals.css";
 import { SITE_URL } from "@/lib/entorno";
 import { obtenerConfiguracion } from "@/lib/repos/publico";
 
+// Títulos: un solo grosor (500) en normal y cursiva. Antes se precargaban 6 variantes que no se usaban.
 const display = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["500"],
   style: ["normal", "italic"],
   variable: "--fuente-display",
   display: "swap",

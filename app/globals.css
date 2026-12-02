@@ -364,6 +364,8 @@
 /* En celulares, si la página ya tiene su propio botón de WhatsApp (ficha de producto), el flotante no tapa el texto */
 @media (max-width: 1023px) {
   body:has([data-con-whatsapp]) .wa-flotante { display: none; }
+  /* Con la barra de compra fija abajo, el final de la página (pie) no queda tapado */
+  body:has([data-barra-compra]) { padding-bottom: 5rem; }
 }
 
 /* Barras de desplazamiento finas en el color de la marca */

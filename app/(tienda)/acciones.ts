@@ -14,6 +14,8 @@ import { esquemaCheckout, esquemaContacto, esquemaNewsletter } from "@/lib/valid
 // ---------------------------------------------------------------------------
 
 export async function suscribirNewsletter(_: EstadoAccion, fd: FormData): Promise<EstadoAccion> {
+  // Trampa para bots (como en contacto): se responde igual que un alta real, sin guardar nada
+  if (fd.get("sitio_web")) return { ok: true, mensaje: "¡Listo! Te vamos a escribir con las novedades del taller." };
   const r = esquemaNewsletter.safeParse(formAObjeto(fd));
   if (!r.success) return { error: r.error.issues[0].message };
   const supabase = await clienteServidor();

@@ -48,6 +48,8 @@ export async function requiereSesion(siguiente = "/cuenta"): Promise<Sesion> {
 export async function requierePermiso(permiso: Permiso): Promise<Sesion> {
   const sesion = await obtenerSesion();
   if (!sesion) redirect("/ingresar?siguiente=/admin");
+  // Sin acceso al panel, a su cuenta (volver a /admin sería un bucle); con panel pero sin este permiso, al resumen
+  if (!sesion.permisos.includes("panel.ver")) redirect("/cuenta");
   if (!sesion.permisos.includes(permiso)) redirect("/admin?sin_permiso=1");
   return sesion;
 }

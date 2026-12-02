@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { agregarAlCarrito } from "@/app/(tienda)/acciones";
 import { Precio } from "@/components/tienda/Precio";
 import { Icono } from "@/components/ui/Icono";
+import { moneda } from "@/lib/formato";
 import type { ProductoPublico, VariantePublica } from "@/lib/tipos";
 import { enlaceWhatsapp } from "@/lib/whatsapp";
 import { Galeria } from "./Galeria";
@@ -28,6 +29,18 @@ export function FichaProducto({ p, whatsapp, mostrarStock, urlProducto, migas }:
   const [mensaje, setMensaje] = useState<{ tipo: "ok" | "error"; texto: string } | null>(null);
   const [pendiente, iniciar] = useTransition();
   const [indiceFoto, setIndiceFoto] = useState(0);
+  // Barra de compra fija en celulares: aparece cuando el botón principal quedó arriba, fuera de la pantalla
+  const zonaCompra = useRef<HTMLDivElement>(null);
+  const [barraVisible, setBarraVisible] = useState(false);
+  useEffect(() => {
+    const el = zonaCompra.current;
+    if (!el) return;
+    // El área observada se extiende hacia abajo sin límite: el botón "deja de verse" solo cuando quedó por
+    // arriba de la pantalla. Así también funciona con un desplazamiento rápido que lo saltea de un tirón.
+    const obs = new IntersectionObserver(([e]) => setBarraVisible(!e.isIntersecting), { rootMargin: "0px 0px 100000px 0px" });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   const usaOpciones = p.opciones.length > 0;
   const variante: VariantePublica | undefined = useMemo(() => {
@@ -176,7 +189,7 @@ export function FichaProducto({ p, whatsapp, mostrarStock, urlProducto, migas }:
             </div>
           )}
 
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div ref={zonaCompra} className="flex flex-col gap-3 sm:flex-row">
             <div className="flex h-12 items-center justify-between rounded-full border border-linea bg-superficie sm:w-36" role="group" aria-label="Cantidad">
               <button type="button" className="flex h-12 w-12 items-center justify-center rounded-full hover:bg-tinta/5 disabled:opacity-30" onClick={() => setCantidad((c) => Math.max(1, c - 1))} disabled={cantidad <= 1} aria-label="Restar uno">
                 <Icono nombre="menos" tamano={18} />
@@ -206,6 +219,36 @@ export function FichaProducto({ p, whatsapp, mostrarStock, urlProducto, migas }:
           )}
         </div>
       </div>
+
+      {barraVisible && (
+        <div
+          role="region"
+          aria-label="Compra rápida"
+          data-barra-compra
+          className="aparecer fixed inset-x-0 bottom-0 z-30 border-t border-linea bg-fondo/95 px-4 py-3 shadow-fuerte backdrop-blur-md lg:hidden"
+        >
+          <div className="mx-auto flex max-w-xl items-center gap-3">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm text-tinta-suave">{p.nombre}{nombreVariante}</p>
+              <p className="font-medium tabular-nums">{moneda(variante?.precio_final ?? p.precio_final)}</p>
+            </div>
+            {mensaje?.tipo === "ok" ? (
+              <Link href="/carrito" className="btn btn-primario">
+                <Icono nombre="check" tamano={18} /> Ver carrito
+              </Link>
+            ) : !variante || faltaPersonalizacion ? (
+              <button type="button" className="btn btn-primario" onClick={() => zonaCompra.current?.scrollIntoView({ behavior: "smooth", block: "center" })}>
+                {!variante ? "Elegí una opción" : "Personalizar"}
+              </button>
+            ) : (
+              <button type="button" onClick={agregar} disabled={!disponible || pendiente} className="btn btn-primario">
+                <Icono nombre="bolsa" tamano={18} />
+                {!disponible ? "Agotado" : pendiente ? "Agregando…" : "Agregar"}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

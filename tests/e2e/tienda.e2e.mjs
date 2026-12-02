@@ -80,6 +80,27 @@ for (const [ancho, alto] of [[375, 740], [768, 1024], [1280, 900]]) {
   });
 }
 
+test("zonas privadas sin sesión: la precarga del router no da error y la navegación termina en ingresar", async () => {
+  // Precarga parcial como la hace el router de Next (pide el segmento de la página) hacia una zona privada,
+  // sin sesión: pasa al salir de la cuenta con los enlaces de «Mis pedidos» todavía en pantalla. Antes el
+  // proxy la redirigía a /ingresar, que no tiene ese segmento, y la respuesta final era un 404.
+  for (const ruta of ["/cuenta/pedidos", "/cuenta/direcciones"]) {
+    const segmento = `/!${Buffer.from("(tienda)").toString("base64url")}${ruta}/__PAGE__`;
+    const r = await fetch(`${BASE}${ruta}?_rsc=prueba`, { headers: { RSC: "1", "Next-Router-Prefetch": "1", "Next-Router-Segment-Prefetch": segmento } });
+    assert.ok(r.status < 400, `${ruta}: la precarga respondió ${r.status} (${r.url.replace(BASE, "")})`);
+  }
+  // Navegación dentro de la app (sin recargar): la página exige la sesión y lleva a ingresar
+  const p = await paginaNueva(navegador);
+  await ir(p, `${BASE}/productos`);
+  const enlace = p.locator("footer").getByRole("link", { name: "Mis pedidos" });
+  await enlace.scrollIntoViewIfNeeded();
+  await enlace.click();
+  await p.waitForURL((u) => u.pathname === "/ingresar", { timeout: 15000 });
+  assert.equal(new URL(p.url()).searchParams.get("siguiente"), "/cuenta/pedidos");
+  assert.deepEqual(p.errores, []);
+  await p.context().close();
+});
+
 test("SEO: metadatos, canonical, Open Graph, JSON-LD, sitemap y robots", async () => {
   const p = await paginaNueva(navegador);
   await p.goto(`${BASE}/producto/vela-de-soja-flores-blancas`);

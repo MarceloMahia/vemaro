@@ -138,3 +138,19 @@ se agrega otra que la reemplaza.
 - **Consecuencias:** después de un deploy se ve siempre el catálogo real; la prueba de punta a punta del panel
   confirma que los cambios siguen apareciendo al instante.
 
+### D-19 · Integración continua con las mismas pruebas que se corren a mano
+- **Contexto:** las suites existían pero dependían de que alguien las corriera; GitHub no verificaba nada.
+- **Decisión:** un solo flujo de GitHub Actions que levanta Supabase local en Docker y corre tipos, lint,
+  unitarias, base de datos, build y punta a punta.
+- **Consecuencias:** cada PR muestra si rompe algo antes de llegar a la tienda; tarda unos minutos por PR
+  (dentro de los minutos gratuitos de GitHub para un repositorio de este tamaño).
+
+### D-20 · 404 de productos y páginas: se aceptan con `noindex`
+- **Contexto:** con Cache Components la respuesta empieza a transmitirse antes de saber si el producto
+  existe; un producto inexistente responde 200 con la página «no encontrado» y `<meta name="robots"
+  content="noindex">` (comportamiento documentado de Next.js).
+- **Decisión:** se mantiene. La alternativa (consultar la base en el proxy en cada visita a una ficha) suma
+  una consulta y latencia a todas las visitas reales para mejorar solo el código de estado de URLs que no existen.
+- **Consecuencias:** Google no indexa esas URLs; Search Console puede listarlas como «soft 404», sin efecto
+  en el posicionamiento del resto del sitio. Las rutas que no coinciden con ninguna sección sí devuelven 404.
+
