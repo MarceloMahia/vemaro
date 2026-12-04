@@ -400,5 +400,22 @@ html:has(dialog.hoja[open]) { overflow: hidden; }
 }
 .encastre { scroll-snap-align: start; }
 
+/* Lupa de la galería: con mouse, la foto se agranda siguiendo el puntero (en táctiles no aplica) */
+.lupa img { transform-origin: var(--x, 50%) var(--y, 50%); transition: transform 0.25s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .lupa:hover img { transform: scale(1.8); cursor: zoom-in; }
+}
+
+/* Acordeón de preguntas (referencia: «FAQ smooth» de 21st.dev): la respuesta se despliega animando la altura,
+   solo con CSS. Navegadores sin ::details-content la abren al instante. */
+:root { interpolate-size: allow-keywords; }
+details.acordeon::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  opacity: 0;
+  transition: block-size 0.45s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.35s ease, content-visibility 0.45s allow-discrete;
+}
+details.acordeon[open]::details-content { block-size: auto; opacity: 1; }
+
 /* Barras de desplazamiento finas en el color de la marca */
 html { scrollbar-color: color-mix(in oklab, var(--salvia) 45%, transparent) transparent; }

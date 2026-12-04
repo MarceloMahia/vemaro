@@ -39,6 +39,8 @@ test("compra completa como invitado: ficha → carrito → cupón → checkout �
   await p.getByText("El cupón no existe o no está activo").waitFor();
   await p.getByRole("link", { name: "Finalizar compra" }).click();
   await p.waitForURL("**/checkout");
+  // El progreso de la compra marca el paso actual
+  await p.getByRole("navigation", { name: "Progreso de la compra" }).locator('[aria-current="step"]').getByText("Datos y pago").waitFor();
   const email = `e2e-${Date.now()}@ejemplo.test`;
   await p.locator("#nombre").fill("Prueba");
   await p.locator("#email").fill(email);
@@ -57,6 +59,7 @@ test("compra completa como invitado: ficha → carrito → cupón → checkout �
     throw new Error(`No se creó el pedido. Avisos en pantalla: ${alerta.join(" | ")}`, { cause: e });
   });
   await p.getByText("Recibimos tu pedido").waitFor();
+  await p.getByRole("navigation", { name: "Progreso de la compra" }).locator('[aria-current="step"]').getByText("Confirmación").waitFor();
   const fila = sql(`select total || '|' || estado || '|' || costo_envio from pedidos where email = '${email}'`);
   assert.equal(fila, "29500.00|esperando_pago|4500.00");
   assert.equal(Number(sql("select stock from variantes where sku = 'VFB-LAVANDA'")), stockAntes - 2, "el stock bajó");
@@ -98,6 +101,58 @@ test("catálogo: agregar rápido abre el mini carrito y la vista rápida deja el
   await vista.getByRole("button", { name: /Agregar al carrito/ }).click();
   await lateral.getByText(/Agregaste Vela escultura Conejito/).waitFor();
   assert.equal(await vista.count(), 0, "la vista rápida se cierra al agregar");
+  assert.deepEqual(p.errores, []);
+  await p.context().close();
+});
+
+test("galería: carrusel deslizable con puntos en el celular", async () => {
+  const p = await paginaNueva(navegador, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ir(p, `${BASE}/producto/kit-margarita-vela-flor-y-bandeja-de-yeso`);
+  const carrusel = p.getByRole("region", { name: /Fotos de Kit Margarita/ });
+  // Tocar el tercer punto lleva el carrusel a la tercera foto
+  await p.getByRole("button", { name: "Ver foto 3 de 3" }).click();
+  await p.waitForFunction(() => {
+    const el = document.querySelector('[aria-roledescription="carrusel"]');
+    return el && el.scrollLeft > el.clientWidth * 1.5;
+  });
+  assert.equal(await p.getByRole("button", { name: "Ver foto 3 de 3" }).getAttribute("aria-current"), "true");
+  // Deslizar (desplazamiento del carrusel) actualiza el punto activo
+  await carrusel.evaluate((el) => el.scrollTo({ left: 0 }));
+  await p.waitForFunction(() => document.querySelector('[aria-label="Ver foto 1 de 3"]')?.getAttribute("aria-current") === "true");
+  assert.deepEqual(p.errores, []);
+  await p.context().close();
+});
+
+test("vistos recientemente: en la ficha (sin el producto actual) y en el carrito", async () => {
+  const p = await paginaNueva(navegador);
+  await ir(p, `${BASE}/producto/vela-de-soja-flores-blancas`);
+  await ir(p, `${BASE}/producto/kit-margarita-vela-flor-y-bandeja-de-yeso`);
+  await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const seccion = p.locator("section", { has: p.getByRole("heading", { name: "Vistos recientemente" }) });
+  await seccion.getByRole("link", { name: "Vela de soja Flores Blancas" }).first().waitFor();
+  assert.equal(await seccion.getByRole("link", { name: /Kit Margarita/ }).count(), 0, "no muestra el producto que se está viendo");
+  await ir(p, `${BASE}/carrito`);
+  await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await p.getByRole("heading", { name: "Vistos recientemente" }).waitFor();
+  assert.deepEqual(p.errores, []);
+  await p.context().close();
+});
+
+test("preguntas frecuentes: el buscador filtra sin importar tildes y abre las que coinciden", async () => {
+  const p = await paginaNueva(navegador);
+  await ir(p, `${BASE}/preguntas-frecuentes`);
+  const todas = p.locator("details[data-pregunta]");
+  const total = await todas.count();
+  const buscador = p.getByLabel("Buscar en las preguntas");
+  // Sin tilde encuentra «¿Cuánto tarda un pedido por encargo?»
+  await buscador.fill("cuanto tarda");
+  await p.getByText(/(pregunta coincide|preguntas coinciden)/).waitFor();
+  const visibles = p.locator("details[data-pregunta]:not([hidden])");
+  const n = await visibles.count();
+  assert.ok(n > 0 && n < total, `filtra (${n} de ${total})`);
+  assert.ok(await visibles.first().evaluate((d) => d.open), "abre las que coinciden");
+  await buscador.fill("xyzxyz");
+  await p.getByText("No encontramos «xyzxyz»", { exact: false }).waitFor();
   assert.deepEqual(p.errores, []);
   await p.context().close();
 });

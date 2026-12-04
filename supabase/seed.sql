@@ -110,7 +110,11 @@ begin
       jsonb_build_object('atributo_id', a->>'tipo', 'valor_ids', jsonb_build_array(v->>'tipo:kit-de-regalo')),
       jsonb_build_object('atributo_id', a->>'material', 'valor_ids', jsonb_build_array(v->>'material:cera-de-soja', v->>'material:yeso')),
       jsonb_build_object('atributo_id', a->>'color', 'valor_ids', jsonb_build_array(v->>'color:rosa'))),
-    'imagenes', jsonb_build_array(jsonb_build_object('url', '/img/productos/flor-margarita.webp', 'alt', 'Vela rosa con forma de margarita sobre bandeja de yeso', 'ancho', 349, 'alto', 264)),
+    -- Tres fotos: así la demo (y las pruebas) muestran el carrusel de la galería
+    'imagenes', jsonb_build_array(
+      jsonb_build_object('url', '/img/productos/flor-margarita.webp', 'alt', 'Vela rosa con forma de margarita sobre bandeja de yeso', 'ancho', 349, 'alto', 264),
+      jsonb_build_object('url', '/img/productos/flores-blancas.webp', 'alt', 'Vela de soja en frasco que se puede sumar al kit', 'ancho', 420, 'alto', 577),
+      jsonb_build_object('url', '/img/productos/conejos-de-soja.webp', 'alt', 'Velas escultura que se pueden sumar al kit', 'ancho', 281, 'alto', 189)),
     'variantes', jsonb_build_array(jsonb_build_object('sku', 'KIT-MARGARITA'))
   ));
 

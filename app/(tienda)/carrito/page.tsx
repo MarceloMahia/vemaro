@@ -4,8 +4,10 @@ import { Suspense } from "react";
 import { EnvioGratis, umbralEnvioGratis } from "@/components/tienda/carrito/EnvioGratis";
 import { FormCupon } from "@/components/tienda/carrito/FormCupon";
 import { LineasCarrito } from "@/components/tienda/carrito/LineasCarrito";
+import { ProgresoCompra } from "@/components/tienda/ProgresoCompra";
 import { GrillaProductos } from "@/components/tienda/Seccion";
 import { TarjetaProducto } from "@/components/tienda/TarjetaProducto";
+import { VistosRecientemente } from "@/components/tienda/VistosRecientemente";
 import { Icono } from "@/components/ui/Icono";
 import { moneda } from "@/lib/formato";
 import { obtenerCarrito } from "@/lib/repos/carrito";
@@ -20,6 +22,7 @@ export default function PaginaCarrito() {
       <Suspense fallback={<div className="esqueleto mt-8 h-64" aria-label="Cargando carrito" />}>
         <ContenidoCarrito />
       </Suspense>
+      <VistosRecientemente />
     </div>
   );
 }
@@ -55,7 +58,9 @@ async function ContenidoCarrito() {
   const bajoMinimo = carrito.pedido_minimo > 0 && carrito.subtotal < carrito.pedido_minimo;
 
   return (
-    <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_22rem] lg:gap-14">
+    <>
+    <div className="mt-8"><ProgresoCompra paso={1} /></div>
+    <div className="grid gap-10 lg:grid-cols-[1fr_22rem] lg:gap-14">
       <section aria-label="Productos en el carrito">
         <LineasCarrito items={carrito.items} />
         <Link href="/productos" className="mt-6 inline-flex items-center gap-1 text-sm text-salvia hover:underline">
@@ -88,5 +93,6 @@ async function ContenidoCarrito() {
         </div>
       </aside>
     </div>
+    </>
   );
 }

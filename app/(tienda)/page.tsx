@@ -3,6 +3,7 @@ import { Brillo, Cinta, Ramita, SelloMarca } from "@/components/tienda/Adornos";
 import { EncabezadoSeccion, GrillaProductos } from "@/components/tienda/Seccion";
 import { JsonLd } from "@/components/tienda/JsonLd";
 import { TarjetaProducto } from "@/components/tienda/TarjetaProducto";
+import { VistosRecientemente } from "@/components/tienda/VistosRecientemente";
 import { Foto } from "@/components/ui/Foto";
 import { Icono } from "@/components/ui/Icono";
 import { armarArbol } from "@/lib/categorias";
@@ -125,6 +126,11 @@ export default async function Inicio() {
       {masVendidos.items.some((p) => p.ventas > 0) && (
         <SeccionProductos id="mas-vendidos" etiqueta="Los que más se llevan" titulo="Más vendidos" productos={listaMasVendidos} enlace={{ href: "/productos?orden=mas_vendidos", texto: "Ver ranking" }} />
       )}
+
+      {/* Solo para quien ya miró productos en este navegador (no carga nada si no hay) */}
+      <div className="contenedor">
+        <VistosRecientemente />
+      </div>
 
       {bloques.nosotros_resumen && <Nosotros bloque={bloques.nosotros_resumen} />}
 

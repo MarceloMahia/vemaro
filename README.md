@@ -34,7 +34,7 @@ Tienda en http://localhost:3000 · Panel en http://localhost:3000/admin
 | [07 · Pruebas](docs/07-pruebas.md) | Suites y qué verifica cada una |
 | [08 · Auditoría 360](docs/08-auditoria.md) | Estética, experiencia, accesibilidad, SEO, rendimiento y seguridad: hallazgos y cambios |
 | [09 · Auditoría 2](docs/09-auditoria-2.md) | SEO, UX/UI, frontend y arquitectura: segunda ronda de mejoras e integración continua |
-| [10 · Experiencia de compra](docs/10-experiencia.md) | Mini carrito, agregar rápido, buscador con sugerencias y transiciones, con mediciones de rendimiento |
+| [10 · Experiencia de compra](docs/10-experiencia.md) | Mini carrito, agregar rápido, buscador con sugerencias, transiciones, galería deslizable, vistos recientemente, preguntas con buscador y progreso de compra, con mediciones de rendimiento |
 
 ## Estructura
 

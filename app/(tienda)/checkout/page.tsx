@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ProgresoCompra } from "@/components/tienda/ProgresoCompra";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -15,7 +16,8 @@ export default function PaginaCheckout() {
   return (
     <div className="contenedor py-10 sm:py-14">
       <Link href="/carrito" className="text-sm text-tinta-suave hover:text-tinta">← Volver al carrito</Link>
-      <h1 className="titulo-display mt-3 mb-10 text-5xl">Finalizar compra</h1>
+      <h1 className="titulo-display mt-3 mb-6 text-5xl">Finalizar compra</h1>
+      <ProgresoCompra paso={2} />
       <Suspense fallback={<div className="esqueleto h-96" aria-label="Cargando" />}>
         <Checkout />
       </Suspense>
