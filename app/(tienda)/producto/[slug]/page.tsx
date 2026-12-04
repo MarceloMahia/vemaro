@@ -7,6 +7,7 @@ import { Migas } from "@/components/tienda/Migas";
 import { FichaProducto } from "@/components/tienda/producto/FichaProducto";
 import { EncabezadoSeccion, GrillaProductos } from "@/components/tienda/Seccion";
 import { TarjetaProducto } from "@/components/tienda/TarjetaProducto";
+import { VistosRecientemente } from "@/components/tienda/VistosRecientemente";
 import { Icono } from "@/components/ui/Icono";
 import { Markdown } from "@/components/ui/Markdown";
 import { urlAbsoluta } from "@/lib/entorno";
@@ -130,6 +131,8 @@ async function Producto({ params }: { params: Promise<{ slug: string }> }) {
             </GrillaProductos>
           </section>
         )}
+
+        <VistosRecientemente excluir={p.slug} />
       </div>
     </>
   );

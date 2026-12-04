@@ -6,6 +6,7 @@ import { Precio } from "@/components/tienda/Precio";
 import { Icono } from "@/components/ui/Icono";
 import { moneda } from "@/lib/formato";
 import type { ProductoPublico } from "@/lib/tipos";
+import { registrarVisto } from "@/lib/vistos";
 import { enlaceWhatsapp } from "@/lib/whatsapp";
 import { CampoPersonalizacion, Disponibilidad, SelectorCantidad, SelectorOpciones, useCompra } from "./compra";
 import { Galeria } from "./Galeria";
@@ -23,6 +24,9 @@ export function FichaProducto({ p, whatsapp, mostrarStock, urlProducto, migas }:
   const compra = useCompra(p);
   const { variante, disponible, faltaPersonalizacion, nombreVariante, mensaje, pendiente, agregar, indiceFoto, setIndiceFoto } = compra;
   const wa = enlaceWhatsapp(whatsapp, `¡Hola! Quería consultar por «${p.nombre}${nombreVariante}». ${urlProducto}`);
+
+  // Queda en «vistos recientemente» de este navegador
+  useEffect(() => registrarVisto(p.slug), [p.slug]);
 
   // Barra de compra fija en celulares: aparece cuando el botón principal quedó arriba, fuera de la pantalla
   const zonaCompra = useRef<HTMLDivElement>(null);

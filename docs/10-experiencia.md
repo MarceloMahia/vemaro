@@ -62,3 +62,47 @@ libre (o al pasar el mouse por el buscador) y la vista rápida recién la primer
 - Pruebas unitarias del resaltado sin tildes.
 - axe-core sin problemas con cada panel abierto (mini carrito y buscador en celular y escritorio, vista rápida
   en claro y oscuro).
+
+## Tanda 2: galería, vistos recientemente, preguntas y progreso de compra
+
+Referencias de 21st.dev tomadas como estructura y comportamiento, adaptadas a los tokens de la marca y sin
+librerías (D-21):
+[Carousel Cards](https://21st.dev/@kokonutd/components/carousel-cards) (fila de vistos),
+[FAQ smooth](https://21st.dev/@hari7261/components/faq-smooth) (apertura suave de las preguntas) y los steppers
+[Stepper](https://21st.dev/@kevingirelli/components/stepper) / [Steps](https://21st.dev/@adit-firdaus/components/steps)
+(progreso de compra).
+
+| Mejora | Cómo funciona |
+| --- | --- |
+| **Galería deslizable** | En el celular la foto se desliza con el dedo (scroll-snap nativo) y unos puntos muestran en cuál estás. En escritorio siguen las miniaturas y, al pasar el mouse, una lupa acerca la zona que señalás. Elegir una variante con foto propia sigue llevando a esa foto. |
+| **Vistos recientemente** | La ficha, el carrito y la portada muestran los últimos productos que miraste en ese navegador («Seguí donde lo dejaste»). Solo se guardan los nombres de los productos en el navegador (nada en el servidor); precios y stock se piden al mostrarlos, así nunca aparecen desactualizados. |
+| **Preguntas frecuentes** | Se abren y cierran con una animación suave (solo CSS) y, si hay más de cuatro, aparece un buscador que filtra sin importar tildes, abre las que coinciden y avisa si no hay resultados. |
+| **Progreso de la compra** | Carrito → Datos y pago → Confirmación, arriba del carrito, del checkout y del pedido recién hecho. En el celular se lee el paso actual; los otros quedan como número (y completos para lectores de pantalla). |
+
+### Cómo está hecho
+
+- **Galería** (`components/tienda/producto/Galeria.tsx`): una sola pista con `scroll-snap`; al terminar de
+  deslizar avisa qué foto quedó, y al elegir una miniatura, un punto o una variante la pista se desplaza sola.
+  La lupa es CSS (`.lupa` en `globals.css`) y solo aplica con mouse.
+- **Vistos** (`lib/vistos.ts`, `app/api/vistos`, `VistosRecientemente` + `FilaVistos`): la fila se descarga
+  recién cuando está por entrar en pantalla y no suma a la carga inicial. La API es pública y cacheada en la CDN
+  (no pasa por el proxy de sesión).
+- **Preguntas** (`FiltroPreguntas`): filtra sobre el HTML ya renderizado (las respuestas siguen en la página para
+  buscadores y para el JSON-LD de FAQ). La apertura suave usa `::details-content` + `interpolate-size`; en
+  navegadores que no lo soportan simplemente se abre sin animación.
+- **Progreso** (`ProgresoCompra`): componente de servidor, sin JavaScript.
+- **Datos de demo**: el Kit Margarita tiene tres fotos en `supabase/seed.sql`, así la demo y las pruebas
+  muestran el carrusel.
+
+### Medición
+
+JavaScript hasta terminar de cargar: portada 170 KB, catálogo 173 KB, ficha 176 KB (antes 170 / — / 175 KB).
+La fila de vistos y el buscador de preguntas no se descargan con la página.
+
+### Verificación
+
+- Pruebas de punta a punta nuevas: carrusel con puntos en el celular, vistos recientemente (sin el producto
+  actual en su propia ficha, y en el carrito) y buscador de preguntas sin tildes. La compra completa verifica el
+  paso actual del progreso en el checkout y en la confirmación. Total: 17 pruebas.
+- axe-core sin problemas en la ficha (celular y escritorio), el carrito, el checkout y las preguntas con el
+  buscador en uso, en claro y oscuro.

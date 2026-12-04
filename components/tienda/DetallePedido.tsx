@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Foto } from "@/components/ui/Foto";
 import { Icono } from "@/components/ui/Icono";
+import { ProgresoCompra } from "./ProgresoCompra";
 import { Insignia } from "@/components/ui/Insignia";
 import { ESTADOS_PAGO, ESTADOS_PEDIDO, fechaHora, moneda, type EstadoPedido } from "@/lib/formato";
 import type { PedidoCliente } from "@/lib/tipos";
@@ -27,8 +28,9 @@ export function DetallePedido({ pedido, whatsapp, nuevo = false }: { pedido: Ped
 
   return (
     <div className="space-y-10">
+      {nuevo && <ProgresoCompra paso={3} />}
       {nuevo && (
-        <div className="rounded-[var(--radius-pieza)] bg-salvia p-6 text-sobre-salvia sm:p-8" role="status">
+        <div className="aparecer rounded-[var(--radius-pieza)] bg-banda p-6 text-sobre-banda sm:p-8" role="status">
           <Icono nombre="ok" tamano={32} />
           <h2 className="titulo-display mt-3 text-4xl">¡Gracias, {pedido.nombre}!</h2>
           <p className="mt-2 opacity-90">
